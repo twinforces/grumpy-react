@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `schemaRepo.js`; `SchemaBrowser.jsx`; Catalog demo picker.
 
-**Hash:** pending
+**Hash:** `9135a785c3c231e25ee807ab6481b5c05b7d9e37`
 
 ## 2026-12-19 — Flush the TTL cache on write
 

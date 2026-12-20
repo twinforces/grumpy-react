@@ -8,7 +8,7 @@
 
 **How:** `SchemaBrowser`; `registerSchema`; demo Catalog picker.
 
-**Hash:** pending
+**Hash:** `9135a785c3c231e25ee807ab6481b5c05b7d9e37`
 
 ## Flush the TTL cache on write (active)
 
