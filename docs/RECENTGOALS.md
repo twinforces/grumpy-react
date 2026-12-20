@@ -8,7 +8,7 @@
 
 **How:** `docs/query.md`; CHOICES; cache comment.
 
-**Hash:** pending
+**Hash:** `12452069d5e1602eba416f23660592e7ea67538a`
 
 ## QueryGate turns the view tree into data needs (active)
 

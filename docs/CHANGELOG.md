@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `docs/query.md`; CHOICES; `dataCache.js` / QueryGate comments.
 
-**Hash:** pending
+**Hash:** `12452069d5e1602eba416f23660592e7ea67538a`
 
 ## 2026-12-19 — QueryGate turns the view tree into data needs
 
