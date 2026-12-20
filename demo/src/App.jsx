@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { pickKeyPaths } from "grumpy-react";
-import { QueryGate, DataTable, KvcField, RelationPopup, Inspector } from "grumpy-react/ui";
+import { QueryGate, DataTable, EditForm, RelationPopup, Inspector } from "grumpy-react/ui";
 import { MODELS } from "./models.js";
 import { saveParty, savePrecinct } from "./mockApi.js";
 
@@ -52,19 +52,11 @@ function CatalogDesk() {
                   setParty(pickKeyPaths(row, ["abbreviation", "name"]))
                 }
               />
-              <KvcField
+              <EditForm
                 model={party}
                 setModel={setParty}
-                fieldName="abbreviation"
-                field={MODELS.Party.fields.abbreviation}
-                required
-              />
-              <KvcField
-                model={party}
-                setModel={setParty}
-                fieldName="name"
-                field={MODELS.Party.fields.name}
-                required
+                keyPaths={["abbreviation", "name"]}
+                fields={MODELS.Party.fields}
               />
               <button
                 type="submit"
@@ -98,24 +90,11 @@ function CatalogDesk() {
                   })
                 }
               />
-              <KvcField
+              <EditForm
                 model={unit}
                 setModel={setUnit}
-                fieldName="Type"
-                field={MODELS.Precinct.fields.Type}
-              />
-              <KvcField
-                model={unit}
-                setModel={setUnit}
-                fieldName="name"
-                field={MODELS.Precinct.fields.name}
-                required
-              />
-              <KvcField
-                model={unit}
-                setModel={setUnit}
-                fieldName="Number"
-                field={MODELS.Precinct.fields.Number}
+                keyPaths={["Type", "name", "Number"]}
+                fields={MODELS.Precinct.fields}
               />
               <button
                 type="submit"

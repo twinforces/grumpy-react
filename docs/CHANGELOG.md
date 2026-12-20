@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — Edit form is the inspector with fields
+
+**What:** `EditForm` uses the same key list and label map as VerticalTable. Value cells are `KvcField`, or `RelationPopup` when the field has a request name.
+
+**Why:** Table, inspector, and form are one engine. The form is a working copy, not a ledger write.
+
+**How:** `src/EditForm.jsx`; `KvcField` `showLabel`; Catalog demo.
+
+**Hash:** pending
+
 ## 2026-12-19 — Vertical inspector from the same key list
 
 **What:** `VerticalTable` / `Inspector` turn a key-path list on its side for one object. `labelForKeyPath` is title, then `field.label`, then the key.

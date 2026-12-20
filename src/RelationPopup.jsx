@@ -76,6 +76,7 @@ function RelationPopupControl({
   allowClear = true,
   empty = "None",
   pickLabel = "Choose",
+  showLabel = true,
 }) {
   const titleId = useId();
   const [open, setOpen] = useState(false);
@@ -94,25 +95,27 @@ function RelationPopupControl({
 
   return (
     <div className="block text-sm text-slate-300">
-      <span className="flex items-center gap-1">
-        {shownLabel}
-        {isRequired ? (
-          <span className="text-amber-400" aria-hidden="true">
-            *
-          </span>
-        ) : null}
-        {infoContent ? (
-          <button
-            type="button"
-            className="rounded-full px-1 text-xs text-sky-300 ring-1 ring-sky-800"
-            aria-label={`Help: ${infoTitle}`}
-            aria-expanded={openInfo}
-            onClick={() => setOpenInfo((v) => !v)}
-          >
-            i
-          </button>
-        ) : null}
-      </span>
+      {showLabel ? (
+        <span className="flex items-center gap-1">
+          {shownLabel}
+          {isRequired ? (
+            <span className="text-amber-400" aria-hidden="true">
+              *
+            </span>
+          ) : null}
+          {infoContent ? (
+            <button
+              type="button"
+              className="rounded-full px-1 text-xs text-sky-300 ring-1 ring-sky-800"
+              aria-label={`Help: ${infoTitle}`}
+              aria-expanded={openInfo}
+              onClick={() => setOpenInfo((v) => !v)}
+            >
+              i
+            </button>
+          ) : null}
+        </span>
+      ) : null}
       <span className="mt-1 flex items-center gap-2">
         <button
           type="button"

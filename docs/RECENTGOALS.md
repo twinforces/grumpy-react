@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## Edit form is the inspector with fields (active)
+
+**What:** Same keys as the inspector; KvcField in the value cell.
+
+**Why:** Enterprise engine: list, inspect, edit. Not a second form schema.
+
+**How:** `EditForm.jsx`; pencil still `pickKeyPaths`.
+
+**Hash:** pending
+
 ## Vertical inspector from the same key list (active)
 
 **What:** Wide table and tall inspector share `labelForKeyPath`.

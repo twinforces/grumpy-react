@@ -14,6 +14,7 @@ export default function KvcField({
   label,
   required,
   action,
+  showLabel = true,
   className = "w-full rounded-md bg-slate-950 px-3 py-2 text-sm ring-1 ring-slate-700",
 }) {
   const ui = type || typeFromField(field);
@@ -47,7 +48,7 @@ export default function KvcField({
     setLiveError(ui.validate(parsed));
   }
 
-  const labelRow = (
+  const labelRow = showLabel ? (
     <span className="flex items-center gap-1">
       {shownLabel}
       {isRequired ? (
@@ -67,7 +68,7 @@ export default function KvcField({
         </button>
       ) : null}
     </span>
-  );
+  ) : null;
 
   const help = (
     <>
@@ -91,9 +92,10 @@ export default function KvcField({
       <label className="block text-sm text-slate-300">
         {labelRow}
         <select
-          className={`mt-1 ${className}`}
+          className={`${showLabel ? "mt-1 " : ""}${className}`}
           value={input}
           required={isRequired}
+          aria-label={showLabel ? undefined : shownLabel}
           onChange={(e) => commit(e.target.value)}
           onBlur={onBlur}
         >
@@ -133,6 +135,7 @@ export default function KvcField({
           value={input}
           required={isRequired}
           placeholder={placeholder}
+          aria-label={showLabel ? undefined : shownLabel}
           onChange={(e) => commit(e.target.value)}
           onBlur={onBlur}
         />
