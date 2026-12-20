@@ -8,7 +8,7 @@
 
 **How:** `docs/query.md`; QueryGate comment; CHOICES.
 
-**Hash:** pending
+**Hash:** `026ee2b091870bce99353b66babec3f149194d9e`
 
 ## QueryGate wraps popups through the request manager (active)
 

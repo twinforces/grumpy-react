@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `docs/query.md`; CHOICES; QueryGate / useQuery / RelationPopup comments; README.
 
-**Hash:** pending
+**Hash:** `026ee2b091870bce99353b66babec3f149194d9e`
 
 ## 2026-12-19 — QueryGate wraps popups through the request manager
 
