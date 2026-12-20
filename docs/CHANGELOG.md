@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — Cache load is the request manager
+
+**What:** `getCache().load` coalesces the same key and flies distinct names one after another. `useQuery` / `useQueries` call `load`; they do not retry or serialize themselves.
+
+**Why:** Parallel list GETs against one DuckDB connection showed up as 401/500 flashes. That belongs in the cache, not in each desk.
+
+**How:** `dataCache.js` in-flight map plus single-flight queue; `useQuery.js`; tests for join and serial names.
+
+**Hash:** pending
+
 ## 2026-12-19 — List GETs run one at a time
 
 **What:** `useQueries` fetches missing lists sequentially and retries once. No actor means wait.

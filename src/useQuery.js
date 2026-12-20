@@ -17,7 +17,7 @@ const missingFetcher = new Error(
 
 /**
  * If this is the first UI that needs the list, it requests (spinny until complete).
- * Later widgets share the TTL cache.
+ * Later widgets share the TTL cache or join the in-flight GET.
  */
 export function useQuery(name, params, actor, { ttlMs = 30_000 } = {}) {
   const fetchQuery = useFetchQuery();
@@ -46,21 +46,16 @@ export function useQuery(name, params, actor, { ttlMs = 30_000 } = {}) {
     }
     let cancelled = false;
     setState((s) => ({ ...s, loading: true, error: null }));
-    fetchQuery(name, params || {}, actor).then(
-      (data) => {
-        cache.put(key, data);
-        if (!cancelled) setState({ loading: false, data, error: null });
-      },
-      (err) => {
-        if (!cancelled) {
-          setState({
-            loading: false,
-            data: null,
-            error: err,
-          });
-        }
-      },
-    );
+    cache
+      .load(key, () => fetchQuery(name, params || {}, actor), ttlMs)
+      .then(
+        (data) => {
+          if (!cancelled) setState({ loading: false, data, error: null });
+        },
+        (err) => {
+          if (!cancelled) setState({ loading: false, data: null, error: err });
+        },
+      );
     return () => {
       cancelled = true;
     };
@@ -75,7 +70,7 @@ export function useQuery(name, params, actor, { ttlMs = 30_000 } = {}) {
   };
 }
 
-/** Several queries, one TTL cache. First widget to need a list fetches; others reuse. */
+/** Several queries, one TTL cache and one request manager. */
 export function useQueries(requests, actor, { ttlMs = 30_000 } = {}) {
   const fetchQuery = useFetchQuery();
   const ready = typeof fetchQuery === "function";
@@ -116,37 +111,28 @@ export function useQueries(requests, actor, { ttlMs = 30_000 } = {}) {
         missing.push({ r, k: keys[i] });
       }
     });
-    if (!actor) {
-      setState((s) => ({ ...s, loading: true, error: null }));
-      return undefined;
-    }
     if (!missing.length) {
       setState({ loading: false, error: null, data });
       return undefined;
     }
     setState((s) => ({ ...s, loading: true, error: null, data: { ...s.data, ...data } }));
-    (async () => {
-      const next = { ...data };
-      let err = null;
-      for (const { r, k } of missing) {
+    Promise.all(
+      missing.map(({ r, k }) =>
+        cache
+          .load(k, () => fetchQuery(r.name, r.params || {}, actor), ttlMs)
+          .then((body) => [r.name, body]),
+      ),
+    ).then(
+      (pairs) => {
         if (cancelled) return;
-        try {
-          const body = await fetchQuery(r.name, r.params || {}, actor);
-          cache.put(k, body);
-          next[r.name] = body;
-        } catch (e) {
-          try {
-            const body = await fetchQuery(r.name, r.params || {}, actor);
-            cache.put(k, body);
-            next[r.name] = body;
-          } catch (e2) {
-            err = e2;
-            break;
-          }
-        }
-      }
-      if (!cancelled) setState({ loading: false, error: err, data: next });
-    })();
+        const next = { ...data };
+        for (const [n, body] of pairs) next[n] = body;
+        setState({ loading: false, error: null, data: next });
+      },
+      (err) => {
+        if (!cancelled) setState({ loading: false, error: err, data });
+      },
+    );
     return () => {
       cancelled = true;
     };

@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## Cache load is the request manager (active)
+
+**What:** Shared TTL cache plus in-flight coalesce and a single-flight queue.
+
+**Why:** Create catalog bursts should not 401/500 a single-connection store; desks should not own retries.
+
+**How:** `cache.load`; `useQuery` / `useQueries` join or wait their turn.
+
+**Hash:** pending
+
 ## List GETs run one at a time (active)
 
 **What:** QueryGate list fetches are sequential with one retry.
