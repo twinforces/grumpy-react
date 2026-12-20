@@ -116,29 +116,37 @@ export function useQueries(requests, actor, { ttlMs = 30_000 } = {}) {
         missing.push({ r, k: keys[i] });
       }
     });
+    if (!actor) {
+      setState((s) => ({ ...s, loading: true, error: null }));
+      return undefined;
+    }
     if (!missing.length) {
       setState({ loading: false, error: null, data });
       return undefined;
     }
-    setState((s) => ({ ...s, loading: true, data: { ...s.data, ...data } }));
-    Promise.all(
-      missing.map(({ r, k }) =>
-        fetchQuery(r.name, r.params || {}, actor).then((body) => {
-          cache.put(k, body);
-          return [r.name, body];
-        }),
-      ),
-    ).then(
-      (pairs) => {
+    setState((s) => ({ ...s, loading: true, error: null, data: { ...s.data, ...data } }));
+    (async () => {
+      const next = { ...data };
+      let err = null;
+      for (const { r, k } of missing) {
         if (cancelled) return;
-        const next = { ...data };
-        for (const [n, body] of pairs) next[n] = body;
-        setState({ loading: false, error: null, data: next });
-      },
-      (err) => {
-        if (!cancelled) setState({ loading: false, error: err, data });
-      },
-    );
+        try {
+          const body = await fetchQuery(r.name, r.params || {}, actor);
+          cache.put(k, body);
+          next[r.name] = body;
+        } catch (e) {
+          try {
+            const body = await fetchQuery(r.name, r.params || {}, actor);
+            cache.put(k, body);
+            next[r.name] = body;
+          } catch (e2) {
+            err = e2;
+            break;
+          }
+        }
+      }
+      if (!cancelled) setState({ loading: false, error: err, data: next });
+    })();
     return () => {
       cancelled = true;
     };

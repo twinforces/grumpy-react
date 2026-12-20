@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## List GETs run one at a time (active)
+
+**What:** QueryGate list fetches are sequential with one retry.
+
+**Why:** Parallel list GETs on one DuckDB connection blanked Create with actor errors.
+
+**How:** `useQueries` serial loop; wait if actor is missing.
+
+**Hash:** pending
+
 ## Relation popup writes catalog ids (active)
 
 **What:** Overlay table picker writes a catalog id (or several) onto a form field.

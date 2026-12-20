@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — List GETs run one at a time
+
+**What:** `useQueries` fetches missing lists sequentially and retries once. No actor means wait.
+
+**Why:** Three parallel GETs against one DuckDB connection showed up as 401/500 flashes on Create.
+
+**How:** `src/useQuery.js` loop instead of `Promise.all`.
+
+**Hash:** pending
+
 ## 2026-12-19 — Relation popup writes catalog ids
 
 **What:** Overlay picker: DataTable in a dialog, click a row, write `@id` (or a list of ids). QueryGate inside the overlay reuses the TTL list cache.
