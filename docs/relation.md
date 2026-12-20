@@ -2,6 +2,6 @@
 
 **Why:** A to-one pointer is an id, not a typed string box and not a 200-row `<select>`. Clerks need to search a catalog, see columns, and write `@id` (or a list of ids) onto the form. Existence of that id is still a server check.
 
-**What:** `RelationPopup` opens an overlay (`role="dialog"`). The table inside is `DataTable`. Click a row to write `row[idKey]`. `multiple` toggles until Done. `QueryGate` wraps the whole control (closed summary and overlay) so list GETs go through the request manager and labels update when the flight finishes. Host-supplied `rows` are drafts that are not on the ledger yet.
+**What:** `RelationPopup` opens an overlay (`role="dialog"`). The table inside is `DataTable`. Click a row to write `row[idKey]`. `multiple` toggles until Done. `QueryGate` wraps the whole control so a layout field is also a data dependency: list GETs go through the request manager and the closed summary re-renders. Host-supplied `rows` are drafts that are not on the ledger yet.
 
 **How:** `src/RelationPopup.jsx`, `src/relation.js`. Pass `requests` + `extractRows` (or wrap with `QueryGate` and pass `rows`). `idKey` defaults to `id` (party abbreviations can be the key). Clear is optional. This package does not fetch by id and does not prove the row exists.

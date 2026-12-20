@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## QueryGate turns the view tree into data needs (active)
+
+**What:** The React wrapper transforms a view tree (UI) into a data dependency tree (needs).
+
+**Why:** That is why you wrap the popup, not the click, and why desks do not keep a second list cache.
+
+**How:** `docs/query.md`; QueryGate comment; CHOICES.
+
+**Hash:** pending
+
 ## QueryGate wraps popups through the request manager (active)
 
 **What:** QueryGate is the React wrapper around `cache.load`. Relation popups mount inside it so the summary re-renders.

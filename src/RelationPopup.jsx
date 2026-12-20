@@ -11,8 +11,8 @@ import {
 
 /**
  * Pick a catalog row (or several) and write the id onto a form field.
- * Overlay, not a native <select>. QueryGate wraps the control so list
- * GETs go through the request manager and the closed summary re-renders.
+ * Overlay, not a native <select>. QueryGate wraps the control so this
+ * field is a data dependency, not a layout-only widget.
  */
 export default function RelationPopup({
   actor,

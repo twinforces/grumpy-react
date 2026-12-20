@@ -1,8 +1,8 @@
 import { useQueries } from "./useQuery.js";
 
 /**
- * React wrapper around the request manager.
- * Pulls via cache.load and re-renders children when the flight finishes.
+ * Turns this branch of the view tree into a data dependency.
+ * cache.load owns the GET; this wrapper owns the re-render.
  */
 export default function QueryGate({
   requests,

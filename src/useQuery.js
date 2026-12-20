@@ -16,8 +16,8 @@ const missingFetcher = new Error(
 );
 
 /**
- * If this is the first UI that needs the list, it requests (spinny until complete).
- * Later widgets share the TTL cache or join the in-flight GET.
+ * Declare a data need from this point in the view tree.
+ * First mount loads (spinny). Later mounts join the flight or reuse the TTL.
  */
 export function useQuery(
   name,

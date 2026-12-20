@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — QueryGate turns the view tree into data needs
+
+**What:** Spell the implication: wrapping a widget in QueryGate maps UI layout onto a data dependency tree. `cache.load` coalesces that tree.
+
+**Why:** Treating QueryGate as a spinner (or fetching on click) hides why the wrap belongs on the popup, not inside the dialog.
+
+**How:** `docs/query.md`; CHOICES; QueryGate / useQuery / RelationPopup comments; README.
+
+**Hash:** pending
+
 ## 2026-12-19 — QueryGate wraps popups through the request manager
 
 **What:** `useQuery` / `useQueries` always `cache.load`. `QueryGate` wraps the whole relation popup (closed summary and overlay). `refetch` is the React invalidate.
