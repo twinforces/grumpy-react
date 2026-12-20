@@ -14,6 +14,7 @@ import {
 /**
  * Search table + inspector + edit form for one registered schema.
  * Pencil copies a row onto the working copy. Save is the host’s command.
+ * No command: search and inspect only.
  */
 export default function SchemaBrowser({
   actor,
@@ -34,7 +35,8 @@ export default function SchemaBrowser({
     schema.extractRows ||
     spec.extractRows ||
     ((body) => body?.items || body?.rows || []);
-  const blank = () => schema.empty || emptyFromFields(fields);
+  const inspectOnly = !schema.command;
+  const blank = () => emptyFromFields(fields);
 
   const [selectedId, setSelectedId] = useState(null);
   const [model, setModel] = useState(blank);
@@ -66,10 +68,14 @@ export default function SchemaBrowser({
                   "None on this ledger yet. New still defines one."
                 }
                 onPick={(row) => setSelectedId(row[idKey])}
-                onEdit={(row) => {
-                  setSelectedId(row[idKey]);
-                  setModel({ ...blank(), ...pickKeyPaths(row, editPaths) });
-                }}
+                onEdit={
+                  inspectOnly
+                    ? undefined
+                    : (row) => {
+                        setSelectedId(row[idKey]);
+                        setModel({ ...blank(), ...pickKeyPaths(row, editPaths) });
+                      }
+                }
               />
             </section>
             <section className="space-y-4">
@@ -82,42 +88,44 @@ export default function SchemaBrowser({
                   empty="Pick a row"
                 />
               </div>
-              <form
-                className="space-y-3"
-                onSubmit={(ev) => {
-                  ev.preventDefault();
-                  if (onSave) onSave(model, schema, q);
-                }}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-medium text-slate-200">Edit</h3>
-                  <button
-                    type="button"
-                    className="text-xs text-sky-300"
-                    onClick={() => {
-                      setSelectedId(null);
-                      setModel(blank());
-                    }}
-                  >
-                    New
-                  </button>
-                </div>
-                <EditForm
-                  actor={actor}
-                  model={model}
-                  setModel={setModel}
-                  keyPaths={editPaths}
-                  fields={fields}
-                />
-                {onSave ? (
-                  <button
-                    type="submit"
-                    className="rounded-md bg-emerald-600 px-4 py-2 text-sm text-white"
-                  >
-                    {saveLabel}
-                  </button>
-                ) : null}
-              </form>
+              {inspectOnly ? null : (
+                <form
+                  className="space-y-3"
+                  onSubmit={(ev) => {
+                    ev.preventDefault();
+                    if (onSave) onSave(model, schema, q);
+                  }}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-sm font-medium text-slate-200">Edit</h3>
+                    <button
+                      type="button"
+                      className="text-xs text-sky-300"
+                      onClick={() => {
+                        setSelectedId(null);
+                        setModel(blank());
+                      }}
+                    >
+                      New
+                    </button>
+                  </div>
+                  <EditForm
+                    actor={actor}
+                    model={model}
+                    setModel={setModel}
+                    keyPaths={editPaths}
+                    fields={fields}
+                  />
+                  {onSave ? (
+                    <button
+                      type="submit"
+                      className="rounded-md bg-emerald-600 px-4 py-2 text-sm text-white"
+                    >
+                      {saveLabel}
+                    </button>
+                  ) : null}
+                </form>
+              )}
             </section>
           </div>
         );

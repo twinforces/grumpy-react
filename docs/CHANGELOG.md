@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — GET-only schemas hide Edit
+
+**What:** `SchemaBrowser` omits pencil, EditForm, and Save when the schema has no `command`. Form blank comes from fields, not `schema.empty`.
+
+**Why:** Roll and device lists are search/inspect. Empty copy is a table string, not a model.
+
+**How:** `inspectOnly = !schema.command`; `emptyFromFields` for New.
+
+**Hash:** pending
+
 ## 2026-12-19 — Schema empty copy is host-owned
 
 **What:** `schema.empty` is the table copy when a list has no rows.

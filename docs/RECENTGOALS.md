@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## GET-only schemas hide Edit (active)
+
+**What:** No Command means search + inspector only.
+
+**Why:** Not every schema is a Define.
+
+**How:** `SchemaBrowser` `inspectOnly`.
+
+**Hash:** pending
+
 ## Schema empty copy is host-owned (active)
 
 **What:** Hosts set `schema.empty` for a vacant list.
