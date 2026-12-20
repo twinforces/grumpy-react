@@ -10,4 +10,4 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `src/`; Vite demo with an in-memory `fetchQuery`; docs in What/Why/How.
 
-**Hash:** pending
+**Hash:** `11ed26b98cdeb787749e9e65c707cc11374cee29`

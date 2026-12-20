@@ -8,4 +8,4 @@
 
 **How:** `grumpy-react` repo; ZTE depends via `file:`; `npm test`; demo two desks.
 
-**Hash:** pending
+**Hash:** `11ed26b98cdeb787749e9e65c707cc11374cee29`
