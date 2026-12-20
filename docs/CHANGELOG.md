@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `src/dataCache.js`; tests; demo `saveParty` / `savePrecinct`.
 
-**Hash:** pending
+**Hash:** `5994a621d1fb81b2e440bc2248bf9005d493191d`
 
 ## 2026-12-19 — Edit form is the inspector with fields
 

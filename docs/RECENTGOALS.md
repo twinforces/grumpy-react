@@ -8,7 +8,7 @@
 
 **How:** `flushOnWrite`; `cache.clear` already blocks late puts.
 
-**Hash:** pending
+**Hash:** `5994a621d1fb81b2e440bc2248bf9005d493191d`
 
 ## Edit form is the inspector with fields (active)
 
