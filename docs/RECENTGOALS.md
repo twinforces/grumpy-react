@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## Schema empty copy is host-owned (active)
+
+**What:** Hosts set `schema.empty` for a vacant list.
+
+**Why:** Empty is a ledger fact, not a spinner failure.
+
+**How:** `SchemaBrowser` `empty` from the schema.
+
+**Hash:** pending
+
 ## Schema browser is search, inspect, edit (active)
 
 **What:** One widget for every registered schema: filterable table, vertical inspector, EditForm.

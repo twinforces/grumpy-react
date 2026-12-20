@@ -60,7 +60,11 @@ export default function SchemaBrowser({
                 fields={fields}
                 idKey={idKey}
                 selectedIds={selectedId == null ? [] : [selectedId]}
-                empty={empty}
+                empty={
+                  schema.empty ||
+                  empty ||
+                  "None on this ledger yet. New still defines one."
+                }
                 onPick={(row) => setSelectedId(row[idKey])}
                 onEdit={(row) => {
                   setSelectedId(row[idKey]);

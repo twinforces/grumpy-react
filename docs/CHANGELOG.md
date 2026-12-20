@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — Schema empty copy is host-owned
+
+**What:** `schema.empty` is the table copy when a list has no rows.
+
+**Why:** Vacant catalogs must not look like a broken GET.
+
+**How:** `SchemaBrowser` empty fallback; `docs/schema.md`.
+
+**Hash:** pending
+
 ## 2026-12-19 — Schema browser is search, inspect, edit
 
 **What:** `registerSchema` plus `SchemaBrowser` turn a named list GET and a field map into search, inspector, and edit form.
