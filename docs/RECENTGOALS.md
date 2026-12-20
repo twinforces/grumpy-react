@@ -8,7 +8,7 @@
 
 **How:** `webpack-subresource-integrity`; Pages `/grumpy-react/`; `SHA256SUMS` on the Release.
 
-**Hash:** pending
+**Hash:** `77394d062841c456dd939d90b9a413dfc23e0f02`
 
 ## Extract SkyControl React port (active)
 

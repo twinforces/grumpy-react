@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `webpack-subresource-integrity`; `demo/webpack.config.js`; `.github/workflows/pages.yml` and `release.yml`.
 
-**Hash:** pending
+**Hash:** `77394d062841c456dd939d90b9a413dfc23e0f02`
 
 ## 2026-12-19 — Extract SkyControl React port
 
