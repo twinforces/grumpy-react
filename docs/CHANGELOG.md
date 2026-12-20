@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — Relation popup writes catalog ids
+
+**What:** Overlay picker: DataTable in a dialog, click a row, write `@id` (or a list of ids). QueryGate inside the overlay reuses the TTL list cache.
+
+**Why:** To-one is a pointer, not a typed string and not a 200-row native select.
+
+**How:** `RelationPopup`; `relation.js` id helpers; DataTable `onPick` / `selectedIds`; Layout demo; `npm test` relation.
+
+**Hash:** pending
+
 ## 2026-12-19 — Drop product-origin names from the public kit
 
 **What:** Remove SkyControl and Skyport names from the public package.

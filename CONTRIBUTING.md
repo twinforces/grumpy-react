@@ -5,4 +5,5 @@ Keep the package general. Election-office models, NIST generators, and ledger co
 - Why-first docs in `docs/`.
 - `npm test` before a commit.
 - Pencil is a working copy. Do not add hard-delete or SQL update helpers.
+- Relation popups write ids. Do not turn them into existence checks or native selects.
 - `fetchQuery` stays injected. Do not bake a URL scheme into the cache.

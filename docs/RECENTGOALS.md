@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## Relation popup writes catalog ids (active)
+
+**What:** Overlay table picker writes a catalog id (or several) onto a form field.
+
+**Why:** FooId is a pointer. Typing it or stuffing it into `<select>` does not scale.
+
+**How:** `RelationPopup`; DataTable `onPick`; Layout desk demo; `npm test` relation.
+
+**Hash:** pending
+
 ## Drop product-origin names from the public kit (active)
 
 **What:** Public grumpy-react copy has no SkyControl or Skyport names.

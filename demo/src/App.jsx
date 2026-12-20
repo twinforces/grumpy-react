@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { pickKeyPaths, getCache } from "grumpy-react";
-import { QueryGate, DataTable, KvcField } from "grumpy-react/ui";
+import { QueryGate, DataTable, KvcField, RelationPopup } from "grumpy-react/ui";
 import { MODELS } from "./models.js";
 import { saveParty, savePrecinct } from "./mockApi.js";
 
@@ -135,33 +135,39 @@ function CatalogDesk() {
 
 function LayoutDesk() {
   const [picked, setPicked] = useState("p-dunes");
+  const [parties, setParties] = useState([]);
   return (
-    <QueryGate actor={ACTOR} requests={[{ name: "ListPrecincts" }]}>
-      {(q) => {
-        const precincts = q.data.ListPrecincts?.items || [];
-        const row = precincts.find((p) => p.id === picked);
-        const label =
-          row &&
-          (row.Name?.Text?.[0]?.Value || row.name || row.id);
-        return (
-          <div className="space-y-3 rounded-xl border border-slate-800 bg-slate-900 p-5">
-            <h2 className="text-lg font-medium">Layout desk</h2>
-            <p className="text-sm text-slate-400">
-              Same ListPrecincts cache as Catalog. Pencil picks the working
-              precinct for this “face.”
-            </p>
-            <DataTable
-              rows={precincts}
-              keyPaths={PRECINCT_PATHS}
-              onEdit={(r) => setPicked(r.id)}
-            />
-            <p className="text-sm text-slate-300">
-              Working precinct: <span className="text-sky-300">{label || picked}</span>
-            </p>
-          </div>
-        );
-      }}
-    </QueryGate>
+    <div className="space-y-3 rounded-xl border border-slate-800 bg-slate-900 p-5">
+      <h2 className="text-lg font-medium">Layout desk</h2>
+      <p className="text-sm text-slate-400">
+        Relation popup writes the catalog id. QueryGate inside the overlay
+        reuses the same TTL as Catalog. To-many toggles rows until Done.
+      </p>
+      <RelationPopup
+        actor={ACTOR}
+        label="Working precinct"
+        pickLabel="Choose a precinct"
+        requests={[{ name: "ListPrecincts" }]}
+        extractRows={(data) => data.ListPrecincts?.items || []}
+        keyPaths={PRECINCT_PATHS}
+        value={picked}
+        onChange={setPicked}
+        allowClear={false}
+      />
+      <RelationPopup
+        actor={ACTOR}
+        label="Primary parties"
+        pickLabel="Choose parties"
+        multiple
+        requests={[{ name: "ListParties" }]}
+        extractRows={(data) => data.ListParties?.parties || []}
+        keyPaths={["abbreviation", "name"]}
+        fields={MODELS.Party.fields}
+        idKey="abbreviation"
+        value={parties}
+        onChange={setParties}
+      />
+    </div>
   );
 }
 
@@ -175,9 +181,9 @@ export default function App() {
         </p>
         <h1 className="text-2xl font-semibold">Smart table + shared lists</h1>
         <p className="max-w-2xl text-sm text-slate-400">
-          Catalog builds CRUD from key paths. Layout wraps the same precinct
-          query. First visit spins; the other desk is instant while the TTL
-          holds.
+          Catalog builds CRUD from key paths. Layout opens a real overlay,
+          picks a row, and writes the id. First visit spins; the other desk
+          is instant while the TTL holds.
         </p>
         <div className="flex gap-2">
           <button

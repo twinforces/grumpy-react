@@ -6,6 +6,7 @@ HTML form values are always strings. Lists get asked for over and over. Tables g
 - **UIType** formats, validates, and sorts because the DOM is a string.
 - **TableHelper** — give it a list of key paths and you have a typed table. Add a pencil column and you have a working-copy CRUD form (not a SQL update, not a hard-delete).
 - **QueryGate** — wrap the widgets that need a list. First mount fetches (spinny). Later mounts reuse a TTL cache, so you do not ask “give me the precincts” from every screen.
+- **RelationPopup** — overlay a smart table, pick a row, write the id (or several ids) onto a field. Not a native `<select>` of every catalog row.
 
 Election-office existence checks stay on the server. This library is the dumb, useful form and list layer.
 
@@ -31,7 +32,7 @@ import {
   pickKeyPaths,
   mergeModels,
 } from "grumpy-react";
-import { QueryGate, DataTable, KvcField } from "grumpy-react/ui";
+import { QueryGate, DataTable, KvcField, RelationPopup } from "grumpy-react/ui";
 
 const GENERATED = {
   Party: { fields: { abbreviation: { type: "string", required: true }, name: { type: "string" } } },
@@ -96,7 +97,7 @@ cd demo && npm install && npm run dev
 PUBLIC_PATH=/ npm run build   # local dist with SRI, publicPath /
 ```
 
-Two desks share `ListPrecincts`. Pencil copies a row onto the form. Save writes the in-memory store and invalidates the cache so both desks stay fresh. Details: [docs/sri.md](docs/sri.md).
+Two desks share `ListPrecincts`. Pencil copies a row onto the form. Layout’s relation popup writes the precinct id (and can toggle several parties). Save writes the in-memory store and invalidates the cache so both desks stay fresh. Details: [docs/sri.md](docs/sri.md).
 
 ## Docs
 
@@ -105,6 +106,7 @@ Two desks share `ListPrecincts`. Pencil copies a row onto the form. Save writes 
 | [docs/CHOICES.md](docs/CHOICES.md) | What we picked and refused |
 | [docs/kvc.md](docs/kvc.md) | Late-bind + typed fields |
 | [docs/table.md](docs/table.md) | Key-path tables and the pencil |
+| [docs/relation.md](docs/relation.md) | Overlay picker writes catalog ids |
 | [docs/query.md](docs/query.md) | TTL cache and QueryGate |
 | [docs/generation-gap.md](docs/generation-gap.md) | Generated wire types vs hand-written help |
 | [docs/sri.md](docs/sri.md) | Subresource Integrity (SHA checksums on scripts) |

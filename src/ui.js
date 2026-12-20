@@ -2,3 +2,4 @@
 export { default as QueryGate } from "./QueryGate.jsx";
 export { default as DataTable } from "./DataTable.jsx";
 export { default as KvcField } from "./KvcField.jsx";
+export { default as RelationPopup } from "./RelationPopup.jsx";

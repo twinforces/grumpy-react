@@ -21,6 +21,9 @@ export default function DataTable({
   keyPaths,
   fields,
   onEdit,
+  onPick,
+  idKey = "id",
+  selectedIds = [],
   empty = "None",
   loading = false,
 }) {
@@ -100,27 +103,40 @@ export default function DataTable({
             </tr>
           </thead>
           <tbody>
-            {filtered.map((row, i) => (
-              <tr key={row.id || i} className="border-t border-slate-800">
-                {typed.map((c) => (
-                  <td key={c.key} className="py-1">
-                    {c.uiType.displayFormat(cellValue(row, c))}
-                  </td>
-                ))}
-                {onEdit ? (
-                  <td className="py-1 text-right">
-                    <button
-                      type="button"
-                      className="text-sky-300 hover:text-sky-100"
-                      aria-label="Edit"
-                      onClick={() => onEdit(row)}
-                    >
-                      ✎
-                    </button>
-                  </td>
-                ) : null}
-              </tr>
-            ))}
+            {filtered.map((row, i) => {
+              const rid = row[idKey];
+              const selected = selectedIds.some((id) => String(id) === String(rid));
+              return (
+                <tr
+                  key={rid || i}
+                  className={`border-t border-slate-800 ${
+                    selected ? "bg-slate-800 text-sky-100" : ""
+                  } ${onPick ? "cursor-pointer hover:bg-slate-800/80" : ""}`}
+                  onClick={onPick ? () => onPick(row) : undefined}
+                >
+                  {typed.map((c) => (
+                    <td key={c.key} className="py-1">
+                      {c.uiType.displayFormat(cellValue(row, c))}
+                    </td>
+                  ))}
+                  {onEdit ? (
+                    <td className="py-1 text-right">
+                      <button
+                        type="button"
+                        className="text-sky-300 hover:text-sky-100"
+                        aria-label="Edit"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onEdit(row);
+                        }}
+                      >
+                        ✎
+                      </button>
+                    </td>
+                  ) : null}
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       )}

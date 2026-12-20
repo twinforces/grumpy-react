@@ -20,5 +20,12 @@ export {
   pickKeyPaths,
 } from "./tableHelper.js";
 export { mergeModels } from "./generationGap.js";
+export {
+  idsFromValue,
+  toggleId,
+  writeValue,
+  defaultRowLabel,
+  labelsForIds,
+} from "./relation.js";
 export { QueryFetcherContext, QueryFetcherProvider } from "./QueryFetcher.js";
 export { useQuery, useQueries } from "./useQuery.js";
