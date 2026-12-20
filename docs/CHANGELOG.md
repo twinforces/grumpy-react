@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `tableHelper.js`; `VerticalTable.jsx`; `Inspector.jsx`; Layout demo.
 
-**Hash:** pending
+**Hash:** `9f48b64cf2e752ec9ea02fad0cf378b045442386`
 
 ## 2026-12-19 — Named request catalog for to-one fields
 
