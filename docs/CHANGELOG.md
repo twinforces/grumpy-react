@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `RelationPopup`; `relation.js` id helpers; DataTable `onPick` / `selectedIds`; Layout demo; `npm test` relation.
 
-**Hash:** pending
+**Hash:** `ae7aed0bed673a86c9eb0728e461a7699840dbc4`
 
 ## 2026-12-19 — Drop product-origin names from the public kit
 
