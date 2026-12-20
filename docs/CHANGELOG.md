@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `demo/webpack.config.js` `resolve.modules`.
 
-**Hash:** pending
+**Hash:** `62b17a71ff6c8c5a61760034734187ec07611080`
 
 ## 2026-12-19 — Webpack SRI demo on GitHub Pages
 

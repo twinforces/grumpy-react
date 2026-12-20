@@ -8,7 +8,7 @@
 
 **How:** `resolve.modules` = demo/node_modules first.
 
-**Hash:** pending
+**Hash:** `62b17a71ff6c8c5a61760034734187ec07611080`
 
 ## Webpack SRI demo on GitHub Pages (active)
 
