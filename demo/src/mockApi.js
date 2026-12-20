@@ -1,0 +1,54 @@
+/** In-memory CQRS stand-in. Latency so QueryGate’s spinny is visible once. */
+
+const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const db = {
+  parties: [
+    { id: "DEM", abbreviation: "DEM", name: "Democratic" },
+    { id: "REP", abbreviation: "REP", name: "Republican" },
+  ],
+  precincts: [
+    {
+      id: "p-dunes",
+      Type: "precinct",
+      Number: "001",
+      Name: { Text: [{ Value: "Dunes City" }] },
+    },
+    {
+      id: "p-oak",
+      Type: "precinct",
+      Number: "014",
+      Name: { Text: [{ Value: "Oakridge" }] },
+    },
+  ],
+};
+
+export async function fetchQuery(name, _params, _actor) {
+  await delay(280);
+  if (name === "ListParties") return { parties: db.parties.map((p) => ({ ...p })) };
+  if (name === "ListPrecincts") return { items: db.precincts.map((p) => ({ ...p })) };
+  throw new Error(`unknown query ${name}`);
+}
+
+export function saveParty(model) {
+  const id = model.abbreviation;
+  const row = { id, abbreviation: model.abbreviation, name: model.name };
+  const i = db.parties.findIndex((p) => p.id === id);
+  if (i >= 0) db.parties[i] = row;
+  else db.parties.push(row);
+  return row;
+}
+
+export function savePrecinct(model) {
+  const id = model.id || `p-${model.name}`.toLowerCase().replace(/\s+/g, "-");
+  const row = {
+    id,
+    Type: model.Type || "precinct",
+    Number: model.Number || "",
+    Name: { Text: [{ Value: model.name }] },
+  };
+  const i = db.precincts.findIndex((p) => p.id === id);
+  if (i >= 0) db.precincts[i] = row;
+  else db.precincts.push(row);
+  return row;
+}

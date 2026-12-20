@@ -1,0 +1,128 @@
+# grumpy-react
+
+SkyControl’s useful React bits, without the Coffee tree.
+
+HTML form values are always strings. Lists get asked for over and over. Tables get a column list and then a pile of `onChange` handlers. This package is the opposite of that:
+
+- **Key-value coding** late-binds fields to objects (`name`, `Name.Text.@0.Value`).
+- **UIType** formats, validates, and sorts because the DOM is a string.
+- **TableHelper** — give it a list of key paths and you have a typed table. Add a pencil column and you have a working-copy CRUD form (not a SQL update, not a hard-delete).
+- **QueryGate** (SkyControl `dataFetcherReactWrapper`) — wrap the widgets that need a list. First mount fetches (spinny). Later mounts reuse a TTL cache, so you do not ask “give me the precincts” from every screen.
+
+Election-office existence checks stay on the server. This library is the dumb, useful form and list layer.
+
+## Install
+
+```bash
+npm install github:twinforces/grumpy-react
+```
+
+Peer: React 18+. Core entry (`grumpy-react`) is plain JS so Node tests can import types and `mergeModels`. Widgets are `grumpy-react/ui` (JSX; Vite compiles them):
+
+```js
+// vite.config.js
+export default defineConfig({
+  plugins: [react()],
+  optimizeDeps: { include: ["grumpy-react"] },
+});
+```
+
+Sibling checkout (how [ZTE](https://github.com/twinforces/zte) wires it today):
+
+```json
+"grumpy-react": "file:../../../grumpy-react"
+```
+
+## Quick start
+
+```jsx
+import {
+  QueryFetcherProvider,
+  pickKeyPaths,
+  mergeModels,
+} from "grumpy-react";
+import { QueryGate, DataTable, KvcField } from "grumpy-react/ui";
+
+const GENERATED = {
+  Party: { fields: { abbreviation: { type: "string", required: true }, name: { type: "string" } } },
+};
+const HELP = {
+  Party: {
+    fields: {
+      abbreviation: { label: "abbreviation", placeholder: "DEM", subText: "Short id" },
+      name: { label: "party name" },
+    },
+  },
+};
+const MODELS = mergeModels(GENERATED, HELP);
+
+function Catalog({ actor }) {
+  return (
+    <QueryGate requests={[{ name: "ListParties" }]} actor={actor}>
+      {(q) => (
+        <PartyEditor
+          rows={q.data.ListParties?.parties || []}
+          fields={MODELS.Party.fields}
+          onSaved={q.refetch}
+        />
+      )}
+    </QueryGate>
+  );
+}
+
+function PartyEditor({ rows, fields, onSaved }) {
+  const [model, setModel] = useState({ abbreviation: "", name: "" });
+  return (
+    <>
+      <DataTable
+        rows={rows}
+        keyPaths={["abbreviation", "name"]}
+        fields={fields}
+        onEdit={(row) => setModel(pickKeyPaths(row, ["abbreviation", "name"]))}
+      />
+      <KvcField model={model} setModel={setModel} fieldName="abbreviation" field={fields.abbreviation} required />
+      <KvcField model={model} setModel={setModel} fieldName="name" field={fields.name} required />
+    </>
+  );
+}
+
+export function App() {
+  return (
+    <QueryFetcherProvider fetchQuery={fetchQuery}>
+      <Catalog actor="demo" />
+    </QueryFetcherProvider>
+  );
+}
+```
+
+`fetchQuery(name, params, actor)` is yours. HTTP, in-memory, anything that returns a promise. The cache keys on `actor|name|params`.
+
+## Demos
+
+```bash
+cd demo && npm install && npm run dev
+```
+
+Two desks share `ListPrecincts`. Pencil copies a row onto the form. Save writes the in-memory store and invalidates the cache so both desks stay fresh.
+
+## Docs
+
+| Note | Why it exists |
+|---|---|
+| [docs/CHOICES.md](docs/CHOICES.md) | What we picked and refused |
+| [docs/kvc.md](docs/kvc.md) | Late-bind + typed fields |
+| [docs/table.md](docs/table.md) | Key-path tables and the pencil |
+| [docs/query.md](docs/query.md) | TTL cache and QueryGate |
+| [docs/generation-gap.md](docs/generation-gap.md) | Generated wire types vs hand-written help |
+| [docs/CHANGELOG.md](docs/CHANGELOG.md) | Durable history |
+| [docs/RECENTGOALS.md](docs/RECENTGOALS.md) | Current scratchpad |
+
+## Tests
+
+```bash
+npm test
+```
+
+## License
+
+MIT. Ported ideas from SkyControl (Coffee) into React; this tree is new code.

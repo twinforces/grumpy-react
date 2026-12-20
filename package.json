@@ -1,0 +1,43 @@
+{
+  "name": "grumpy-react",
+  "version": "0.1.0",
+  "description": "SkyControl-style React: key-path tables, typed form fields, TTL query cache",
+  "type": "module",
+  "license": "MIT",
+  "author": "Pierce / twinforces",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/twinforces/grumpy-react.git"
+  },
+  "homepage": "https://github.com/twinforces/grumpy-react",
+  "bugs": {
+    "url": "https://github.com/twinforces/grumpy-react/issues"
+  },
+  "files": [
+    "src",
+    "docs",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./ui": "./src/ui.js"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test src/keyPath.test.js src/uiTypes.test.js src/dataCache.test.js src/tableHelper.test.js src/generationGap.test.js",
+    "demo": "npm run dev --prefix demo",
+    "demo:build": "npm run build --prefix demo"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "keywords": [
+    "react",
+    "kvc",
+    "key-value-coding",
+    "table",
+    "forms",
+    "ttl-cache"
+  ]
+}

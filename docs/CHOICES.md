@@ -1,0 +1,15 @@
+# Choices
+
+What this package picked, why, and what it refused.
+
+| Choice | Why | Refused |
+|---|---|---|
+| **Key paths, not handlers** | One `setModel(patchKeyPath(model, path, value))` instead of `handleFooChange` per box. Nested NIST-style trees (`Name.Text.@0.Value`) are normal. | A form library that flattens every object into `_` keys |
+| **UIType owns HTML strings** | The DOM is always a string. Format, validate, sort, and error copy live on the type (Skyport FormRow). | A second validation dialect in the widget |
+| **TableHelper + pencil = working copy** | `keyPaths={["abbreviation","name"]}` is a table. ✎ copies those paths onto a form. The host decides save vs queue vs discard. | SQL `UPDATE` or hard-delete behind the pencil |
+| **QueryGate + TTL cache** | First widget to need precincts fetches (spinny). Catalog and Design share the cache. The UI stays fresh without repeating the query. | Refetch the same list in every popup; global Redux for three arrays |
+| **Inject `fetchQuery`** | The package is not your HTTP layer. CQRS, REST, or a demo Map all work. | Baking `/queries/` into the library |
+| **Generation gap** | Regen from OpenAPI/protobuf overwrites wire types. Labels, placeholders, subText, and info live in a subclass. | Hand-edit generated files; mix help into the generator |
+| **Source JSX, peer React** | Small enough to compile in the app (Vite). No extra bundler in the library. | A second CSS-in-JS runtime; election-specific models |
+
+This is not an election product. ZTE clerk models stay in ZTE.
