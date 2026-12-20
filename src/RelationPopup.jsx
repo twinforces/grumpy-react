@@ -11,18 +11,38 @@ import {
 
 /**
  * Pick a catalog row (or several) and write the id onto a form field.
- * Overlay, not a native <select>. Host passes rows and/or QueryGate requests.
+ * Overlay, not a native <select>. QueryGate wraps the control so list
+ * GETs go through the request manager and the closed summary re-renders.
  */
 export default function RelationPopup({
+  actor,
+  requests,
+  rows = [],
+  extractRows,
+  ...control
+}) {
+  if (!requests?.length) {
+    return <RelationPopupControl {...control} rows={rows} />;
+  }
+  return (
+    <QueryGate actor={actor} requests={requests}>
+      {(q) => (
+        <RelationPopupControl
+          {...control}
+          rows={[...rows, ...(extractRows ? extractRows(q.data) : [])]}
+        />
+      )}
+    </QueryGate>
+  );
+}
+
+function RelationPopupControl({
   label,
   field,
   required,
   value,
   onChange,
-  actor,
-  requests,
   rows = [],
-  extractRows,
   keyPaths,
   fields,
   idKey = "id",
@@ -106,40 +126,18 @@ export default function RelationPopup({
           multiple={multiple}
           onClose={() => setOpen(false)}
         >
-          {requests?.length ? (
-            <QueryGate actor={actor} requests={requests}>
-              {(q) => (
-                <Picker
-                  rows={[
-                    ...rows,
-                    ...(extractRows ? extractRows(q.data) : []),
-                  ]}
-                  value={value}
-                  idKey={idKey}
-                  keyPaths={keyPaths}
-                  fields={fields}
-                  empty={empty}
-                  multiple={multiple}
-                  onPick={(row) =>
-                    commit(toggleId(idsFromValue(value), row[idKey], multiple))
-                  }
-                />
-              )}
-            </QueryGate>
-          ) : (
-            <Picker
-              rows={rows}
-              value={value}
-              idKey={idKey}
-              keyPaths={keyPaths}
-              fields={fields}
-              empty={empty}
-              multiple={multiple}
-              onPick={(row) =>
-                commit(toggleId(idsFromValue(value), row[idKey], multiple))
-              }
-            />
-          )}
+          <Picker
+            rows={rows}
+            value={value}
+            idKey={idKey}
+            keyPaths={keyPaths}
+            fields={fields}
+            empty={empty}
+            multiple={multiple}
+            onPick={(row) =>
+              commit(toggleId(idsFromValue(value), row[idKey], multiple))
+            }
+          />
         </Dialog>
       ) : null}
     </div>

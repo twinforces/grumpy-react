@@ -1,8 +1,8 @@
 import { useQueries } from "./useQuery.js";
 
 /**
- * Wrap the widgets that need lists.
- * First mount fetches (spinny); later mounts reuse the TTL cache.
+ * React wrapper around the request manager.
+ * Pulls via cache.load and re-renders children when the flight finishes.
  */
 export default function QueryGate({
   requests,

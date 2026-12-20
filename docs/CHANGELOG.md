@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — QueryGate wraps popups through the request manager
+
+**What:** `useQuery` / `useQueries` always `cache.load`. `QueryGate` wraps the whole relation popup (closed summary and overlay). `refetch` is the React invalidate.
+
+**Why:** A cache peek inside an open dialog does not update the field. List GETs beside the wrapper duplicate the flight.
+
+**How:** `RelationPopup` wraps with `QueryGate`; `useQuery.js`; Layout demo; docs.
+
+**Hash:** pending
+
 ## 2026-12-19 — Cache load is the request manager
 
 **What:** `getCache().load` coalesces the same key and flies distinct names one after another. `useQuery` / `useQueries` call `load`; they do not retry or serialize themselves.

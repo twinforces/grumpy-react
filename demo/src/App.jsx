@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { pickKeyPaths, getCache } from "grumpy-react";
+import { pickKeyPaths } from "grumpy-react";
 import { QueryGate, DataTable, KvcField, RelationPopup } from "grumpy-react/ui";
 import { MODELS } from "./models.js";
 import { saveParty, savePrecinct } from "./mockApi.js";
@@ -35,7 +35,6 @@ function CatalogDesk() {
               onSubmit={(e) => {
                 e.preventDefault();
                 saveParty(party);
-                getCache().invalidate("ListParties");
                 q.refetch();
               }}
             >
@@ -79,7 +78,6 @@ function CatalogDesk() {
               onSubmit={(e) => {
                 e.preventDefault();
                 savePrecinct(unit);
-                getCache().invalidate("ListPrecincts");
                 q.refetch();
               }}
             >
@@ -140,8 +138,8 @@ function LayoutDesk() {
     <div className="space-y-3 rounded-xl border border-slate-800 bg-slate-900 p-5">
       <h2 className="text-lg font-medium">Layout desk</h2>
       <p className="text-sm text-slate-400">
-        Relation popup writes the catalog id. QueryGate inside the overlay
-        reuses the same TTL as Catalog. To-many toggles rows until Done.
+        QueryGate wraps each popup, pulls through the request manager, and
+        re-renders the closed summary. To-many toggles rows until Done.
       </p>
       <RelationPopup
         actor={ACTOR}

@@ -5,8 +5,8 @@ HTML form values are always strings. Lists get asked for over and over. Tables g
 - **Key-value coding** late-binds fields to objects (`name`, `Name.Text.@0.Value`).
 - **UIType** formats, validates, and sorts because the DOM is a string.
 - **TableHelper** — give it a list of key paths and you have a typed table. Add a pencil column and you have a working-copy CRUD form (not a SQL update, not a hard-delete).
-- **QueryGate** — wrap the widgets that need a list. First mount fetches (spinny). Later mounts reuse a TTL cache, so you do not ask “give me the precincts” from every screen.
-- **RelationPopup** — overlay a smart table, pick a row, write the id (or several ids) onto a field. Not a native `<select>` of every catalog row.
+- **QueryGate** — wrap the widgets that need a list (including relation popups). It pulls through the request manager and re-renders when the flight finishes. First mount fetches (spinny). Later mounts reuse the TTL.
+- **RelationPopup** — overlay a smart table, pick a row, write the id (or several ids) onto a field. QueryGate wraps the control. Not a native `<select>` of every catalog row.
 
 Election-office existence checks stay on the server. This library is the dumb, useful form and list layer.
 

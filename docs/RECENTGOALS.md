@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## QueryGate wraps popups through the request manager (active)
+
+**What:** QueryGate is the React wrapper around `cache.load`. Relation popups mount inside it so the summary re-renders.
+
+**Why:** Fetching only when the overlay opens left ids unlabeled and bypassed the request manager.
+
+**How:** `RelationPopup` + `useQuery` always `load`; host `requests` / `extractRows`.
+
+**Hash:** pending
+
 ## Cache load is the request manager (active)
 
 **What:** Shared TTL cache plus in-flight coalesce and a single-flight queue.

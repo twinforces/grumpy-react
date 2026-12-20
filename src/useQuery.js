@@ -19,7 +19,12 @@ const missingFetcher = new Error(
  * If this is the first UI that needs the list, it requests (spinny until complete).
  * Later widgets share the TTL cache or join the in-flight GET.
  */
-export function useQuery(name, params, actor, { ttlMs = 30_000 } = {}) {
+export function useQuery(
+  name,
+  params,
+  actor,
+  { ttlMs = 30_000, enabled = true } = {},
+) {
   const fetchQuery = useFetchQuery();
   const ready = typeof fetchQuery === "function";
   const cache = getCache();
@@ -27,11 +32,12 @@ export function useQuery(name, params, actor, { ttlMs = 30_000 } = {}) {
   const [tick, setTick] = useState(0);
   const [state, setState] = useState(() => {
     if (!ready) return { loading: false, data: null, error: missingFetcher };
+    if (!enabled) return { loading: false, data: null, error: null };
     const hit = cache.get(key);
     if (hit !== undefined && !cache.stale(key, ttlMs)) {
       return { loading: false, data: hit, error: null };
     }
-    return { loading: true, data: hit ?? null, error: null };
+    return { loading: true, data: null, error: null };
   });
 
   useEffect(() => {
@@ -39,9 +45,8 @@ export function useQuery(name, params, actor, { ttlMs = 30_000 } = {}) {
       setState({ loading: false, data: null, error: missingFetcher });
       return undefined;
     }
-    const hit = tick === 0 ? cache.get(key) : undefined;
-    if (hit !== undefined && !cache.stale(key, ttlMs)) {
-      setState({ loading: false, data: hit, error: null });
+    if (!enabled) {
+      setState({ loading: false, data: null, error: null });
       return undefined;
     }
     let cancelled = false;
@@ -59,7 +64,7 @@ export function useQuery(name, params, actor, { ttlMs = 30_000 } = {}) {
     return () => {
       cancelled = true;
     };
-  }, [key, actor, name, ttlMs, tick, ready, fetchQuery, JSON.stringify(params || {})]);
+  }, [key, actor, name, ttlMs, tick, ready, enabled, fetchQuery, JSON.stringify(params || {})]);
 
   return {
     ...state,
@@ -101,36 +106,22 @@ export function useQueries(requests, actor, { ttlMs = 30_000 } = {}) {
       return undefined;
     }
     let cancelled = false;
-    const data = {};
-    const missing = [];
-    (requests || []).forEach((r, i) => {
-      const hit = cache.get(keys[i]);
-      if (hit !== undefined && !cache.stale(keys[i], ttlMs) && tick === 0) {
-        data[r.name] = hit;
-      } else {
-        missing.push({ r, k: keys[i] });
-      }
-    });
-    if (!missing.length) {
-      setState({ loading: false, error: null, data });
-      return undefined;
-    }
-    setState((s) => ({ ...s, loading: true, error: null, data: { ...s.data, ...data } }));
+    setState((s) => ({ ...s, loading: true, error: null }));
     Promise.all(
-      missing.map(({ r, k }) =>
+      (requests || []).map((r, i) =>
         cache
-          .load(k, () => fetchQuery(r.name, r.params || {}, actor), ttlMs)
+          .load(keys[i], () => fetchQuery(r.name, r.params || {}, actor), ttlMs)
           .then((body) => [r.name, body]),
       ),
     ).then(
       (pairs) => {
         if (cancelled) return;
-        const next = { ...data };
+        const next = {};
         for (const [n, body] of pairs) next[n] = body;
         setState({ loading: false, error: null, data: next });
       },
       (err) => {
-        if (!cancelled) setState({ loading: false, error: err, data });
+        if (!cancelled) setState({ loading: false, error: err, data: {} });
       },
     );
     return () => {
