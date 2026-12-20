@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## Demo actually renders on Pages (active)
+
+**What:** Fix blank GitHub Pages demo (empty `#root` after a render throw).
+
+**Why:** Integrity attributes were not the failure. The tree unmounted.
+
+**How:** Leave React un-re-minified; quote SRI; classic JSX.
+
+**Hash:** pending
+
 ## Webpack resolves React from the demo (active)
 
 **What:** CI webpack finds React for `src/*.jsx`.

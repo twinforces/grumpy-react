@@ -43,7 +43,7 @@ jobs:
         env:
           PUBLIC_PATH: /grumpy-react/
       - name: Require SRI on the HTML
-        run: grep -E 'integrity="?sha384-' demo/dist/index.html
+        run: grep -E 'integrity="sha384-' demo/dist/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -38,6 +38,17 @@ class ChecksumPlugin {
       writeFileSync(path.join(dir, "SHA256SUMS"), `${sums.join("\n")}\n`);
       writeFileSync(path.join(dir, "sri.json"), `${JSON.stringify(sri, null, 2)}\n`);
       writeFileSync(path.join(dir, ".nojekyll"), "");
+      const htmlPath = path.join(dir, "index.html");
+      try {
+        const html = compiler.outputFileSystem.readFileSync(htmlPath, "utf8");
+        const quoted = html.replace(
+          /\s(integrity|src|href|crossorigin)=(?!")([^\s>]+)/g,
+          ' $1="$2"',
+        );
+        writeFileSync(htmlPath, quoted);
+      } catch {
+        /* no HTML in this emit */
+      }
     });
   }
 }
@@ -45,6 +56,21 @@ class ChecksumPlugin {
 export default (_env, argv) => {
   const prod = argv.mode === "production";
   const publicPath = process.env.PUBLIC_PATH || (prod ? "/grumpy-react/" : "/");
+  const reactCjs = path.join(
+    demoRoot,
+    "node_modules/react/cjs",
+    prod ? "react.production.min.js" : "react.development.js",
+  );
+  const reactDomCjs = path.join(
+    demoRoot,
+    "node_modules/react-dom/cjs",
+    prod ? "react-dom.production.min.js" : "react-dom.development.js",
+  );
+  const schedulerCjs = path.join(
+    demoRoot,
+    "node_modules/scheduler/cjs",
+    prod ? "scheduler.production.min.js" : "scheduler.development.js",
+  );
   return {
     mode: prod ? "production" : "development",
     entry: path.join(demoRoot, "src/main.jsx"),
@@ -62,6 +88,10 @@ export default (_env, argv) => {
       alias: {
         "grumpy-react/ui": path.join(pkgRoot, "src/ui.js"),
         "grumpy-react": path.join(pkgRoot, "src/index.js"),
+        react: reactCjs,
+        "react-dom$": reactDomCjs,
+        "react-dom/client": reactDomCjs,
+        scheduler: schedulerCjs,
       },
     },
     module: {
@@ -74,7 +104,7 @@ export default (_env, argv) => {
             options: {
               presets: [
                 ["@babel/preset-env", { modules: false }],
-                ["@babel/preset-react", { runtime: "automatic" }],
+                ["@babel/preset-react", { runtime: "classic" }],
               ],
             },
           },
@@ -85,7 +115,14 @@ export default (_env, argv) => {
         },
       ],
     },
+    optimization: {
+      concatenateModules: false,
+      // Terser re-minify of react-dom.production.min.js commits an empty #root.
+      minimize: false,
+    },
+    performance: { hints: false },
     plugins: [
+      new webpack.ProvidePlugin({ React: "react" }),
       new webpack.DefinePlugin({
         "process.env.NODE_ENV": JSON.stringify(prod ? "production" : "development"),
       }),
@@ -99,7 +136,11 @@ export default (_env, argv) => {
         template: path.join(demoRoot, "index.html"),
         scriptLoading: "defer",
         cspContent: prod ? PROD_CSP : DEV_CSP,
-        minify: false,
+        minify: {
+          collapseWhitespace: true,
+          removeAttributeQuotes: false,
+          removeComments: true,
+        },
       }),
       new ChecksumPlugin(),
     ],

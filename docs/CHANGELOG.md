@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — Demo actually renders on Pages
+
+**What:** Pin one React copy, stop webpack from concatenating QueryFetcherContext into a second Provider, show render errors instead of an empty `#root`.
+
+**Why:** SRI was fine; React mounted and a child throw wiped the tree. The HTML was an empty `#root`.
+
+**How:** Do not Terser-minify `node_modules` React (re-minifying `react-dom.production.min.js` commits an empty tree). Quote SRI attributes. Classic JSX plus CJS React aliases.
+
+**Hash:** pending
+
 ## 2026-12-19 — Webpack resolves React from the demo
 
 **What:** Webpack `resolve.modules` starts at `demo/node_modules` so library JSX under `src/` finds React on CI.

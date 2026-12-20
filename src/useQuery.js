@@ -1,23 +1,19 @@
-import { createContext, createElement, useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { cacheKey, getCache } from "./dataCache.js";
+import { FETCH_QUERY_SLOT, QueryFetcherContext } from "./QueryFetcher.js";
 
-/**
- * Inject the app's query function (SkyControl dataFetcher).
- * fetchQuery(name, params, actor) → Promise<data>
- */
-export const QueryFetcherContext = createContext(null);
-
-export function QueryFetcherProvider({ fetchQuery, children }) {
-  return createElement(QueryFetcherContext.Provider, { value: fetchQuery }, children);
-}
+export { QueryFetcherContext, QueryFetcherProvider } from "./QueryFetcher.js";
 
 function useFetchQuery() {
-  const fetchQuery = useContext(QueryFetcherContext);
-  if (typeof fetchQuery !== "function") {
-    throw new Error("Wrap the tree in QueryFetcherProvider with a fetchQuery");
-  }
-  return fetchQuery;
+  const ctx = useContext(QueryFetcherContext);
+  if (typeof ctx === "function") return ctx;
+  const g = globalThis[FETCH_QUERY_SLOT];
+  return typeof g === "function" ? g : null;
 }
+
+const missingFetcher = new Error(
+  "Wrap the tree in QueryFetcherProvider with a fetchQuery",
+);
 
 /**
  * If this is the first UI that needs the list, it requests (spinny until complete).
@@ -25,10 +21,12 @@ function useFetchQuery() {
  */
 export function useQuery(name, params, actor, { ttlMs = 30_000 } = {}) {
   const fetchQuery = useFetchQuery();
+  const ready = typeof fetchQuery === "function";
   const cache = getCache();
   const key = cacheKey(name, params || {}, actor || "");
   const [tick, setTick] = useState(0);
   const [state, setState] = useState(() => {
+    if (!ready) return { loading: false, data: null, error: missingFetcher };
     const hit = cache.get(key);
     if (hit !== undefined && !cache.stale(key, ttlMs)) {
       return { loading: false, data: hit, error: null };
@@ -37,6 +35,10 @@ export function useQuery(name, params, actor, { ttlMs = 30_000 } = {}) {
   });
 
   useEffect(() => {
+    if (!ready) {
+      setState({ loading: false, data: null, error: missingFetcher });
+      return undefined;
+    }
     const hit = tick === 0 ? cache.get(key) : undefined;
     if (hit !== undefined && !cache.stale(key, ttlMs)) {
       setState({ loading: false, data: hit, error: null });
@@ -62,7 +64,7 @@ export function useQuery(name, params, actor, { ttlMs = 30_000 } = {}) {
     return () => {
       cancelled = true;
     };
-  }, [key, actor, name, ttlMs, tick, fetchQuery, JSON.stringify(params || {})]);
+  }, [key, actor, name, ttlMs, tick, ready, fetchQuery, JSON.stringify(params || {})]);
 
   return {
     ...state,
@@ -76,6 +78,7 @@ export function useQuery(name, params, actor, { ttlMs = 30_000 } = {}) {
 /** Several queries, one TTL cache. First widget to need a list fetches; others reuse. */
 export function useQueries(requests, actor, { ttlMs = 30_000 } = {}) {
   const fetchQuery = useFetchQuery();
+  const ready = typeof fetchQuery === "function";
   const cache = getCache();
   const keys = (requests || []).map((r) =>
     cacheKey(r.name, r.params || {}, actor || ""),
@@ -83,6 +86,7 @@ export function useQueries(requests, actor, { ttlMs = 30_000 } = {}) {
   const sig = keys.join(";");
   const [tick, setTick] = useState(0);
   const [state, setState] = useState(() => {
+    if (!ready) return { loading: false, error: missingFetcher, data: {} };
     const data = {};
     let loading = false;
     for (let i = 0; i < (requests || []).length; i++) {
@@ -97,6 +101,10 @@ export function useQueries(requests, actor, { ttlMs = 30_000 } = {}) {
   });
 
   useEffect(() => {
+    if (!ready) {
+      setState({ loading: false, error: missingFetcher, data: {} });
+      return undefined;
+    }
     let cancelled = false;
     const data = {};
     const missing = [];
@@ -134,7 +142,7 @@ export function useQueries(requests, actor, { ttlMs = 30_000 } = {}) {
     return () => {
       cancelled = true;
     };
-  }, [sig, actor, ttlMs, tick, fetchQuery]);
+  }, [sig, actor, ttlMs, tick, ready, fetchQuery]);
 
   return {
     ...state,

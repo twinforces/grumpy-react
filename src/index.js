@@ -20,9 +20,5 @@ export {
   pickKeyPaths,
 } from "./tableHelper.js";
 export { mergeModels } from "./generationGap.js";
-export {
-  QueryFetcherContext,
-  QueryFetcherProvider,
-  useQuery,
-  useQueries,
-} from "./useQuery.js";
+export { QueryFetcherContext, QueryFetcherProvider } from "./QueryFetcher.js";
+export { useQuery, useQueries } from "./useQuery.js";

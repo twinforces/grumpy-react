@@ -23,7 +23,7 @@
     ".": "./src/index.js",
     "./ui": "./src/ui.js"
   },
-  "sideEffects": false,
+  "sideEffects": ["./src/QueryFetcher.js", "./src/useQuery.js"],
   "scripts": {
     "test": "node --test src/keyPath.test.js src/uiTypes.test.js src/dataCache.test.js src/tableHelper.test.js src/generationGap.test.js",
     "demo": "npm run dev --prefix demo",

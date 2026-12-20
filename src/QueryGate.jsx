@@ -11,6 +11,13 @@ export default function QueryGate({
   fallback = <p className="text-sm text-slate-500">Loading…</p>,
 }) {
   const q = useQueries(requests, actor);
+  if (q.error && Object.keys(q.data || {}).length === 0) {
+    return (
+      <p className="text-sm text-amber-400" role="alert">
+        {String(q.error.message || q.error)}
+      </p>
+    );
+  }
   if (q.loading && Object.keys(q.data || {}).length === 0) return fallback;
   if (typeof children === "function") return children(q);
   return children;
