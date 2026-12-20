@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `src/EditForm.jsx`; `KvcField` `showLabel`; Catalog demo.
 
-**Hash:** pending
+**Hash:** `be68fdfa9d00605574cae2726b143f0242efed16`
 
 ## 2026-12-19 — Vertical inspector from the same key list
 

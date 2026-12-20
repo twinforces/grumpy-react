@@ -8,7 +8,7 @@
 
 **How:** `EditForm.jsx`; pencil still `pickKeyPaths`.
 
-**Hash:** pending
+**Hash:** `be68fdfa9d00605574cae2726b143f0242efed16`
 
 ## Vertical inspector from the same key list (active)
 
