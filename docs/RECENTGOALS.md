@@ -8,7 +8,7 @@
 
 **How:** Leave React un-re-minified; quote SRI; classic JSX.
 
-**Hash:** pending
+**Hash:** `418ccca5bada950f88480b7588347ec57900d6fd`
 
 ## Webpack resolves React from the demo (active)
 

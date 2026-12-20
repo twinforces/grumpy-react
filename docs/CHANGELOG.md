@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** Do not Terser-minify `node_modules` React (re-minifying `react-dom.production.min.js` commits an empty tree). Quote SRI attributes. Classic JSX plus CJS React aliases.
 
-**Hash:** pending
+**Hash:** `418ccca5bada950f88480b7588347ec57900d6fd`
 
 ## 2026-12-19 — Webpack resolves React from the demo
 
