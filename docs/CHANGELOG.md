@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `SchemaBrowser` empty fallback; `docs/schema.md`.
 
-**Hash:** pending
+**Hash:** `a1f74fc0742e088791c8b51932cc977a7144decf`
 
 ## 2026-12-19 — Schema browser is search, inspect, edit
 

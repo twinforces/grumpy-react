@@ -8,7 +8,7 @@
 
 **How:** `SchemaBrowser` `empty` from the schema.
 
-**Hash:** pending
+**Hash:** `a1f74fc0742e088791c8b51932cc977a7144decf`
 
 ## Schema browser is search, inspect, edit (active)
 
