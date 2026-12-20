@@ -6,3 +6,4 @@ export { default as Inspector } from "./Inspector.jsx";
 export { default as EditForm } from "./EditForm.jsx";
 export { default as KvcField } from "./KvcField.jsx";
 export { default as RelationPopup } from "./RelationPopup.jsx";
+export { default as SchemaBrowser } from "./SchemaBrowser.jsx";

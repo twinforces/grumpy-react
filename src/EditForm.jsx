@@ -43,9 +43,10 @@ export default function EditForm({
                     actor={actor}
                     field={field}
                     label=""
-                    value={valueForKeyPath(model, key) ?? ""}
+                    value={valueForKeyPath(model, key) ?? (field.multiple ? [] : "")}
                     onChange={(id) => setModel(patchKeyPath(model, key, id))}
                     rows={rows}
+                    multiple={Boolean(field.multiple)}
                     showLabel={false}
                   />
                 ) : (

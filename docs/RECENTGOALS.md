@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## Schema browser is search, inspect, edit (active)
+
+**What:** One widget for every registered schema: filterable table, vertical inspector, EditForm.
+
+**Why:** Table + inspector + form was the remaining engine piece.
+
+**How:** `SchemaBrowser`; `registerSchema`; demo Catalog picker.
+
+**Hash:** pending
+
 ## Flush the TTL cache on write (active)
 
 **What:** Any POST/PUT (and PATCH/DELETE) drops the query cache and in-flight GETs.

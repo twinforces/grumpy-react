@@ -20,7 +20,15 @@ export {
   columnsFromKeyPaths,
   rowsFromObject,
   pickKeyPaths,
+  keyPathsFromFields,
+  emptyFromFields,
 } from "./tableHelper.js";
+export {
+  registerSchema,
+  getSchema,
+  listSchemas,
+  clearSchemas,
+} from "./schemaRepo.js";
 export { mergeModels } from "./generationGap.js";
 export {
   idsFromValue,

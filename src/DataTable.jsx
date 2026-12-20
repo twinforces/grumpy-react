@@ -26,6 +26,7 @@ export default function DataTable({
   selectedIds = [],
   empty = "None",
   loading = false,
+  search,
 }) {
   const [sortKey, setSortKey] = useState(
     columns?.[0]?.key ||
@@ -67,7 +68,7 @@ export default function DataTable({
 
   return (
     <div className="space-y-2">
-      {rows.length > 6 && (
+      {(search === true || (search !== false && rows.length > 6)) && (
         <input
           className="w-full rounded-md bg-slate-950 px-2 py-1 text-sm ring-1 ring-slate-700"
           placeholder="search"

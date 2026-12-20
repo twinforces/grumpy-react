@@ -1,6 +1,7 @@
 /** In-memory CQRS stand-in. Latency so QueryGate’s spinny is visible once. */
 
-import { flushOnWrite, registerRequest } from "grumpy-react";
+import { flushOnWrite, registerRequest, registerSchema } from "grumpy-react";
+import { MODELS } from "./models.js";
 
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -48,20 +49,40 @@ registerRequest({
   keyPaths: ["abbreviation", "name"],
   extractRows: (body) => body?.parties || [],
 });
+const PRECINCT_PATHS = [
+  "id",
+  "Type",
+  {
+    key: "name",
+    path: "Name.Text.@0.Value",
+    title: "name",
+    fallback: (u) => u.name || u.Number || u.id,
+  },
+];
+
 registerRequest({
   name: "ListPrecincts",
   idKey: "id",
-  keyPaths: [
-    "id",
-    "Type",
-    {
-      key: "name",
-      path: "Name.Text.@0.Value",
-      title: "name",
-      fallback: (u) => u.name || u.Number || u.id,
-    },
-  ],
+  keyPaths: PRECINCT_PATHS,
   extractRows: (body) => body?.items || [],
+});
+
+registerSchema({
+  name: "Party",
+  title: "Party",
+  request: "ListParties",
+  fields: MODELS.Party.fields,
+  idKey: "abbreviation",
+  keyPaths: ["abbreviation", "name"],
+});
+registerSchema({
+  name: "Precinct",
+  title: "Precinct",
+  request: "ListPrecincts",
+  fields: MODELS.Precinct.fields,
+  idKey: "id",
+  keyPaths: PRECINCT_PATHS,
+  editPaths: ["Type", "name", "Number"],
 });
 
 export function savePrecinct(model) {

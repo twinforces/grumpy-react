@@ -49,6 +49,23 @@ export function rowsFromObject(object, keyPaths, fields = {}) {
   });
 }
 
+/** One path spec per field key, in object order. */
+export function keyPathsFromFields(fields = {}) {
+  return Object.keys(fields || {});
+}
+
+/** Working copy with typed blanks. Optional fields stay empty. */
+export function emptyFromFields(fields = {}) {
+  const out = {};
+  for (const [key, field] of Object.entries(fields || {})) {
+    if (field?.default !== undefined) out[key] = field.default;
+    else if (field?.type === "boolean") out[key] = false;
+    else if (field?.type === "number") out[key] = "";
+    else out[key] = "";
+  }
+  return out;
+}
+
 /** Copy listed paths off a row onto a plain object (pencil → form). */
 export function pickKeyPaths(row, keyPaths) {
   const out = {};

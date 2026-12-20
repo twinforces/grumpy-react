@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — Schema browser is search, inspect, edit
+
+**What:** `registerSchema` plus `SchemaBrowser` turn a named list GET and a field map into search, inspector, and edit form.
+
+**Why:** The engine should not be rewritten per object type.
+
+**How:** `schemaRepo.js`; `SchemaBrowser.jsx`; Catalog demo picker.
+
+**Hash:** pending
+
 ## 2026-12-19 — Flush the TTL cache on write
 
 **What:** `flushOnWrite` on POST/PUT/PATCH/DELETE clears TTL and in-flight GETs. GET is a no-op. A GET that finishes after the flush does not put.

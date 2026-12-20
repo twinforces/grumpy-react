@@ -8,6 +8,7 @@ HTML form values are always strings. Lists get asked for over and over. Tables g
 - **QueryGate** — wrap the widgets that need a list (including relation popups). That wrap turns the view tree into a data dependency tree. Duplicate needs on the page are zero cost, so the UI is pluggable. First mount fetches (spinny). Later mounts reuse the TTL.
 - **RelationPopup** — overlay a smart table, pick a row, write the id (or several ids) onto a field. QueryGate wraps the control. Not a native `<select>` of every catalog row.
 - **Named requests** — register every list GET ahead of time. A to-one field stores that name. Duplicate names on the page are still zero cost.
+- **Schema browser** — register each object (request + fields + optional Command). Search, inspect, and edit are one widget.
 
 Election-office existence checks stay on the server. This library is the dumb, useful form and list layer.
 

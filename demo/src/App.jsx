@@ -1,112 +1,41 @@
 import { useState } from "react";
-import { pickKeyPaths } from "grumpy-react";
-import { QueryGate, DataTable, EditForm, RelationPopup, Inspector } from "grumpy-react/ui";
+import { listSchemas } from "grumpy-react";
+import { RelationPopup, Inspector, SchemaBrowser } from "grumpy-react/ui";
 import { MODELS } from "./models.js";
 import { saveParty, savePrecinct } from "./mockApi.js";
 
 const ACTOR = "demo";
-const PRECINCT_PATHS = [
-  "id",
-  "Type",
-  {
-    key: "name",
-    path: "Name.Text.@0.Value",
-    title: "name",
-    fallback: (u) => u.name || u.Number || u.id,
-  },
-];
 
 function CatalogDesk() {
-  const [party, setParty] = useState({ abbreviation: "", name: "" });
-  const [unit, setUnit] = useState({ Type: "precinct", name: "", Number: "" });
+  const schemas = listSchemas();
+  const [schemaName, setSchemaName] = useState(schemas[0]?.name || "Party");
+
+  function onSave(model, schema, q) {
+    if (schema.name === "Party") saveParty(model);
+    if (schema.name === "Precinct") savePrecinct(model);
+    q.refetch();
+  }
 
   return (
-    <QueryGate
-      actor={ACTOR}
-      requests={[{ name: "ListParties" }, { name: "ListPrecincts" }]}
-    >
-      {(q) => {
-        const parties = q.data.ListParties?.parties || [];
-        const precincts = q.data.ListPrecincts?.items || [];
-        return (
-          <div className="grid gap-6 md:grid-cols-2">
-            <form
-              className="space-y-3 rounded-xl border border-slate-800 bg-slate-900 p-5"
-              onSubmit={(e) => {
-                e.preventDefault();
-                saveParty(party);
-                q.refetch();
-              }}
-            >
-              <h2 className="text-lg font-medium">Parties</h2>
-              <p className="text-sm text-slate-400">
-                Pencil copies the row onto the form. Save writes the demo store
-                and invalidates the TTL.
-              </p>
-              <DataTable
-                rows={parties}
-                keyPaths={["abbreviation", "name"]}
-                fields={MODELS.Party.fields}
-                empty="No parties"
-                onEdit={(row) =>
-                  setParty(pickKeyPaths(row, ["abbreviation", "name"]))
-                }
-              />
-              <EditForm
-                model={party}
-                setModel={setParty}
-                keyPaths={["abbreviation", "name"]}
-                fields={MODELS.Party.fields}
-              />
-              <button
-                type="submit"
-                className="rounded-md bg-emerald-600 px-4 py-2 text-sm text-white"
-              >
-                Save party
-              </button>
-            </form>
-            <form
-              className="space-y-3 rounded-xl border border-slate-800 bg-slate-900 p-5"
-              onSubmit={(e) => {
-                e.preventDefault();
-                savePrecinct(unit);
-                q.refetch();
-              }}
-            >
-              <h2 className="text-lg font-medium">Precincts</h2>
-              <p className="text-sm text-slate-400">
-                Nested name path. Layout desk reuses this list — no second GET
-                while the TTL holds.
-              </p>
-              <DataTable
-                rows={precincts}
-                keyPaths={PRECINCT_PATHS}
-                fields={MODELS.Precinct.fields}
-                empty="No precincts"
-                onEdit={(row) =>
-                  setUnit({
-                    ...pickKeyPaths(row, PRECINCT_PATHS),
-                    Number: row.Number || "",
-                  })
-                }
-              />
-              <EditForm
-                model={unit}
-                setModel={setUnit}
-                keyPaths={["Type", "name", "Number"]}
-                fields={MODELS.Precinct.fields}
-              />
-              <button
-                type="submit"
-                className="rounded-md bg-emerald-600 px-4 py-2 text-sm text-white"
-              >
-                Save precinct
-              </button>
-            </form>
-          </div>
-        );
-      }}
-    </QueryGate>
+    <div className="space-y-4">
+      <label className="text-sm text-slate-400">
+        Schema
+        <select
+          className="ml-2 rounded-md bg-slate-900 px-2 py-1 text-slate-200 ring-1 ring-slate-700"
+          value={schemaName}
+          onChange={(e) => setSchemaName(e.target.value)}
+        >
+          {schemas.map((s) => (
+            <option key={s.name} value={s.name}>
+              {s.title || s.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="rounded-xl border border-slate-800 bg-slate-900 p-5">
+        <SchemaBrowser key={schemaName} actor={ACTOR} schema={schemaName} onSave={onSave} />
+      </div>
+    </div>
   );
 }
 
@@ -161,9 +90,8 @@ export default function App() {
         </p>
         <h1 className="text-2xl font-semibold">Smart table + shared lists</h1>
         <p className="max-w-2xl text-sm text-slate-400">
-          Catalog builds CRUD from key paths. Layout opens a real overlay,
-          picks a row, and writes the id. First visit spins; the other desk
-          is instant while the TTL holds.
+          Catalog is search, inspector, and edit for every registered schema.
+          Layout opens a real overlay, picks a row, and writes the id.
         </p>
         <div className="flex gap-2">
           <button
