@@ -2,6 +2,7 @@ import { useQueries } from "./useQuery.js";
 
 /**
  * Turns this branch of the view tree into a data dependency.
+ * A duplicate need elsewhere on the page is free (TTL / in-flight).
  * cache.load owns the GET; this wrapper owns the re-render.
  */
 export default function QueryGate({

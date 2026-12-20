@@ -1,7 +1,7 @@
 /** Shared TTL cache plus request manager.
- * First widget to need a list fetches. Later widgets reuse the value
- * or join the in-flight GET. Distinct names share one flight so a
- * single-connection store is not a parallel pool.
+ * Duplicate dependencies in different parts of the page are zero cost:
+ * later widgets reuse the value or join the in-flight GET. Distinct names
+ * share one flight so a single-connection store is not a parallel pool.
  */
 
 const store = new Map();

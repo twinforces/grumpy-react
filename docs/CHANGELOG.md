@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — Duplicate page needs are zero cost
+
+**What:** Spell that TTL / in-flight hits make a second copy of a dependency free, so widgets plug in without a parent threading lists.
+
+**Why:** Otherwise desks hoist arrays and the UI stops being composable.
+
+**How:** `docs/query.md`; CHOICES; `dataCache.js` / QueryGate comments.
+
+**Hash:** pending
+
 ## 2026-12-19 — QueryGate turns the view tree into data needs
 
 **What:** Spell the implication: wrapping a widget in QueryGate maps UI layout onto a data dependency tree. `cache.load` coalesces that tree.

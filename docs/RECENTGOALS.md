@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## Duplicate page needs are zero cost (active)
+
+**What:** Cache hits make the same list in two places on a page free. UI is pluggable.
+
+**Why:** A parent list store is how composition dies.
+
+**How:** `docs/query.md`; CHOICES; cache comment.
+
+**Hash:** pending
+
 ## QueryGate turns the view tree into data needs (active)
 
 **What:** The React wrapper transforms a view tree (UI) into a data dependency tree (needs).
