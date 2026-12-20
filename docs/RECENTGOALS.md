@@ -8,7 +8,7 @@
 
 **How:** `SchemaBrowser` `inspectOnly`.
 
-**Hash:** pending
+**Hash:** `29cec8085e6ac26d59fdbf224c0b8a782121d266`
 
 ## Schema empty copy is host-owned (active)
 

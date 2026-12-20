@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `inspectOnly = !schema.command`; `emptyFromFields` for New.
 
-**Hash:** pending
+**Hash:** `29cec8085e6ac26d59fdbf224c0b8a782121d266`
 
 ## 2026-12-19 — Schema empty copy is host-owned
 
