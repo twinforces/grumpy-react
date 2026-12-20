@@ -1,6 +1,6 @@
 /** In-memory CQRS stand-in. Latency so QueryGate’s spinny is visible once. */
 
-import { registerRequest } from "grumpy-react";
+import { flushOnWrite, registerRequest } from "grumpy-react";
 
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -33,6 +33,7 @@ export async function fetchQuery(name, _params, _actor) {
 }
 
 export function saveParty(model) {
+  flushOnWrite("POST");
   const id = model.abbreviation;
   const row = { id, abbreviation: model.abbreviation, name: model.name };
   const i = db.parties.findIndex((p) => p.id === id);
@@ -64,6 +65,7 @@ registerRequest({
 });
 
 export function savePrecinct(model) {
+  flushOnWrite("POST");
   const id = model.id || `p-${model.name}`.toLowerCase().replace(/\s+/g, "-");
   const row = {
     id,

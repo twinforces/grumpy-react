@@ -8,6 +8,17 @@ const store = new Map();
 const inflight = new Map();
 let flight = Promise.resolve();
 
+const WRITE = new Set(["POST", "PUT", "PATCH", "DELETE"]);
+
+/** Drop TTL and in-flight GETs on any write. A GET that finishes after
+ * this cannot put: load only puts when inflight still holds that promise. */
+export function flushOnWrite(method) {
+  const verb = String(method || "").toUpperCase();
+  if (!WRITE.has(verb)) return false;
+  getCache().clear();
+  return true;
+}
+
 export function cacheKey(name, params = {}, actor = "") {
   const keys = Object.keys(params)
     .sort()

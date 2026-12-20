@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — Flush the TTL cache on write
+
+**What:** `flushOnWrite` on POST/PUT/PATCH/DELETE clears TTL and in-flight GETs. GET is a no-op. A GET that finishes after the flush does not put.
+
+**Why:** A 30-second list after a Command is a lie. QueryGate does not need a flush event.
+
+**How:** `src/dataCache.js`; tests; demo `saveParty` / `savePrecinct`.
+
+**Hash:** pending
+
 ## 2026-12-19 — Edit form is the inspector with fields
 
 **What:** `EditForm` uses the same key list and label map as VerticalTable. Value cells are `KvcField`, or `RelationPopup` when the field has a request name.

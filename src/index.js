@@ -13,7 +13,7 @@ export {
   TypeBoolean,
   typeFromField,
 } from "./uiTypes.js";
-export { cacheKey, getCache } from "./dataCache.js";
+export { cacheKey, getCache, flushOnWrite } from "./dataCache.js";
 export {
   normalizeKeyPath,
   labelForKeyPath,

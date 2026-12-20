@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## Flush the TTL cache on write (active)
+
+**What:** Any POST/PUT (and PATCH/DELETE) drops the query cache and in-flight GETs.
+
+**Why:** Writes invalidate every list. Wrappers do not subscribe; the next load misses.
+
+**How:** `flushOnWrite`; `cache.clear` already blocks late puts.
+
+**Hash:** pending
+
 ## Edit form is the inspector with fields (active)
 
 **What:** Same keys as the inspector; KvcField in the value cell.

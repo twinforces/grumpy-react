@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { cacheKey, getCache } from "./dataCache.js";
+import { cacheKey, flushOnWrite, getCache } from "./dataCache.js";
 
 describe("dataCache", () => {
   it("shares a TTL entry across widgets", () => {
@@ -60,5 +60,36 @@ describe("dataCache", () => {
     releaseParties();
     await Promise.all([parties, contests]);
     assert.deepEqual(order, ["parties-start", "parties-end", "contests"]);
+  });
+
+  it("flushOnWrite is a no-op on GET", () => {
+    const cache = getCache();
+    cache.clear();
+    const key = cacheKey("ListParties", {}, "gov");
+    cache.put(key, { parties: [{ abbreviation: "DEM" }] });
+    assert.equal(flushOnWrite("GET"), false);
+    assert.equal(cache.get(key).parties[0].abbreviation, "DEM");
+  });
+
+  it("POST/PUT drop the store so a late GET cannot put", async () => {
+    const cache = getCache();
+    cache.clear();
+    const key = cacheKey("ListParties", {}, "gov");
+    cache.put(key, { parties: [{ abbreviation: "OLD" }] });
+    assert.equal(flushOnWrite("POST"), true);
+    assert.equal(cache.get(key), undefined);
+    let release;
+    const gate = new Promise((r) => {
+      release = r;
+    });
+    const pending = cache.load(key, async () => {
+      await gate;
+      return { parties: [{ abbreviation: "STALE" }] };
+    });
+    assert.equal(flushOnWrite("PUT"), true);
+    release();
+    const value = await pending;
+    assert.equal(value.parties[0].abbreviation, "STALE");
+    assert.equal(cache.get(key), undefined);
   });
 });
