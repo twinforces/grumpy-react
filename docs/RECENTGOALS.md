@@ -8,7 +8,7 @@
 
 **How:** `cache.load`; `useQuery` / `useQueries` join or wait their turn.
 
-**Hash:** pending
+**Hash:** `2f1e00df0fc76ce3bb3b6e8ef1b1cc7f59a6eabd`
 
 ## List GETs run one at a time (active)
 

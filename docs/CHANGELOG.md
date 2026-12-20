@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `dataCache.js` in-flight map plus single-flight queue; `useQuery.js`; tests for join and serial names.
 
-**Hash:** pending
+**Hash:** `2f1e00df0fc76ce3bb3b6e8ef1b1cc7f59a6eabd`
 
 ## 2026-12-19 — List GETs run one at a time
 
