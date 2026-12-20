@@ -15,17 +15,37 @@ export function normalizeKeyPath(spec) {
   };
 }
 
+/**
+ * Key → label: explicit path title, then clerk field.label (generation gap),
+ * then the key itself. We do not Title-Case camelCase or NIST FooId.
+ */
+export function labelForKeyPath(spec, fields = {}) {
+  const { key, title, field } = normalizeKeyPath(spec);
+  const f = field || fields[key];
+  return title || f?.label || key;
+}
+
 /** Column defs for DataTable from key paths + optional clerk field map. */
 export function columnsFromKeyPaths(keyPaths, fields = {}) {
   return (keyPaths || []).map((spec) => {
-    const { key, path, title, field, fallback } = normalizeKeyPath(spec);
+    const { key, path, field, fallback } = normalizeKeyPath(spec);
     const f = field || fields[key];
     return {
       key: path,
-      title: title || f?.label || key,
+      title: labelForKeyPath(spec, fields),
       field: f,
       fallback,
     };
+  });
+}
+
+/** One object → label/value rows for a vertical inspector. */
+export function rowsFromObject(object, keyPaths, fields = {}) {
+  if (object == null) return [];
+  return columnsFromKeyPaths(keyPaths || [], fields).map((col) => {
+    let value = valueForKeyPath(object, col.key);
+    if (value == null && col.fallback) value = col.fallback(object);
+    return { ...col, value };
   });
 }
 

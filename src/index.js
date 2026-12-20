@@ -16,7 +16,9 @@ export {
 export { cacheKey, getCache } from "./dataCache.js";
 export {
   normalizeKeyPath,
+  labelForKeyPath,
   columnsFromKeyPaths,
+  rowsFromObject,
   pickKeyPaths,
 } from "./tableHelper.js";
 export { mergeModels } from "./generationGap.js";

@@ -1,6 +1,11 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { columnsFromKeyPaths, pickKeyPaths } from "./tableHelper.js";
+import {
+  columnsFromKeyPaths,
+  labelForKeyPath,
+  pickKeyPaths,
+  rowsFromObject,
+} from "./tableHelper.js";
 
 describe("tableHelper", () => {
   it("builds typed columns from key paths", () => {
@@ -42,5 +47,31 @@ describe("tableHelper", () => {
       ],
     );
     assert.equal(model.name, "100");
+  });
+
+  it("maps a key to a label without guessing English", () => {
+    assert.equal(labelForKeyPath("ElectionDistrictId"), "ElectionDistrictId");
+    assert.equal(
+      labelForKeyPath("ElectionDistrictId", {
+        ElectionDistrictId: { label: "election district" },
+      }),
+      "election district",
+    );
+    assert.equal(
+      labelForKeyPath({ key: "name", path: "Name.Text.@0.Value", title: "name" }),
+      "name",
+    );
+  });
+
+  it("turns one object into vertical label/value rows", () => {
+    const rows = rowsFromObject(
+      { abbreviation: "DEM", name: "Democratic" },
+      ["abbreviation", "name"],
+      { name: { label: "party name", type: "string" } },
+    );
+    assert.equal(rows[0].title, "abbreviation");
+    assert.equal(rows[0].value, "DEM");
+    assert.equal(rows[1].title, "party name");
+    assert.equal(rows[1].value, "Democratic");
   });
 });

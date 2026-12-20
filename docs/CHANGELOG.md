@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — Vertical inspector from the same key list
+
+**What:** `VerticalTable` / `Inspector` turn a key-path list on its side for one object. `labelForKeyPath` is title, then `field.label`, then the key.
+
+**Why:** An id query plus keys is an instant inspector. Labels must not be guessed from camelCase.
+
+**How:** `tableHelper.js`; `VerticalTable.jsx`; `Inspector.jsx`; Layout demo.
+
+**Hash:** pending
+
 ## 2026-12-19 — Named request catalog for to-one fields
 
 **What:** Hosts register list GETs by name. A to-one field stores that name. RelationPopup looks it up and QueryGate wraps.

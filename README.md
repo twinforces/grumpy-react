@@ -4,7 +4,7 @@ HTML form values are always strings. Lists get asked for over and over. Tables g
 
 - **Key-value coding** late-binds fields to objects (`name`, `Name.Text.@0.Value`).
 - **UIType** formats, validates, and sorts because the DOM is a string.
-- **TableHelper** — give it a list of key paths and you have a typed table. Add a pencil column and you have a working-copy CRUD form (not a SQL update, not a hard-delete).
+- **TableHelper** — give it a list of key paths and you have a typed table. Turn that list on its side (`VerticalTable` / `Inspector`) and you have an inspector for one id. Labels come from clerk `field.label` or an explicit path `title`, not from guessing at the key.
 - **QueryGate** — wrap the widgets that need a list (including relation popups). That wrap turns the view tree into a data dependency tree. Duplicate needs on the page are zero cost, so the UI is pluggable. First mount fetches (spinny). Later mounts reuse the TTL.
 - **RelationPopup** — overlay a smart table, pick a row, write the id (or several ids) onto a field. QueryGate wraps the control. Not a native `<select>` of every catalog row.
 - **Named requests** — register every list GET ahead of time. A to-one field stores that name. Duplicate names on the page are still zero cost.

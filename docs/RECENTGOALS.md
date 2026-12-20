@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## Vertical inspector from the same key list (active)
+
+**What:** Wide table and tall inspector share `labelForKeyPath`.
+
+**Why:** One object + keys should not need a custom dl.
+
+**How:** `rowsFromObject`; `VerticalTable`; `Inspector` via QueryGate.
+
+**Hash:** pending
+
 ## Named request catalog for to-one fields (active)
 
 **What:** `registerRequest` / `getRequest`. To-one fields carry `request`.

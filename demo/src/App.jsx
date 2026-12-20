@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { pickKeyPaths } from "grumpy-react";
-import { QueryGate, DataTable, KvcField, RelationPopup } from "grumpy-react/ui";
+import { QueryGate, DataTable, KvcField, RelationPopup, Inspector } from "grumpy-react/ui";
 import { MODELS } from "./models.js";
 import { saveParty, savePrecinct } from "./mockApi.js";
 
@@ -159,6 +159,14 @@ function LayoutDesk() {
         fields={MODELS.Party.fields}
         value={parties}
         onChange={setParties}
+      />
+      <h3 className="pt-2 text-sm font-medium text-slate-200">Inspector</h3>
+      <Inspector
+        actor={ACTOR}
+        request="ListPrecincts"
+        extract={(body) => (body?.items || []).find((p) => p.id === picked)}
+        fields={MODELS.Precinct.fields}
+        empty="Pick a precinct"
       />
     </div>
   );
