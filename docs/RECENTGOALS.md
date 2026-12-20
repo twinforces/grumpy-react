@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## Named request catalog for to-one fields (active)
+
+**What:** `registerRequest` / `getRequest`. To-one fields carry `request`.
+
+**Why:** The data dependency tree should be named before the view tree is laid out.
+
+**How:** `src/requestRepo.js`; RelationPopup; `npm test` requestRepo.
+
+**Hash:** pending
+
 ## Duplicate page needs are zero cost (active)
 
 **What:** Cache hits make the same list in two places on a page free. UI is pluggable.

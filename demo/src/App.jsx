@@ -145,9 +145,7 @@ function LayoutDesk() {
         actor={ACTOR}
         label="Working precinct"
         pickLabel="Choose a precinct"
-        requests={[{ name: "ListPrecincts" }]}
-        extractRows={(data) => data.ListPrecincts?.items || []}
-        keyPaths={PRECINCT_PATHS}
+        field={{ request: "ListPrecincts" }}
         value={picked}
         onChange={setPicked}
         allowClear={false}
@@ -157,11 +155,8 @@ function LayoutDesk() {
         label="Primary parties"
         pickLabel="Choose parties"
         multiple
-        requests={[{ name: "ListParties" }]}
-        extractRows={(data) => data.ListParties?.parties || []}
-        keyPaths={["abbreviation", "name"]}
+        field={{ request: "ListParties" }}
         fields={MODELS.Party.fields}
-        idKey="abbreviation"
         value={parties}
         onChange={setParties}
       />

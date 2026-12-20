@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — Named request catalog for to-one fields
+
+**What:** Hosts register list GETs by name. A to-one field stores that name. RelationPopup looks it up and QueryGate wraps.
+
+**Why:** Query names belong in a catalog ahead of time, not invented in every popup.
+
+**How:** `src/requestRepo.js`; `requestsForRelation`; demo registers ListParties / ListPrecincts.
+
+**Hash:** pending
+
 ## 2026-12-19 — Duplicate page needs are zero cost
 
 **What:** Spell that TTL / in-flight hits make a second copy of a dependency free, so widgets plug in without a parent threading lists.

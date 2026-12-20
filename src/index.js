@@ -29,3 +29,10 @@ export {
 } from "./relation.js";
 export { QueryFetcherContext, QueryFetcherProvider } from "./QueryFetcher.js";
 export { useQuery, useQueries } from "./useQuery.js";
+export {
+  registerRequest,
+  getRequest,
+  getRequests,
+  clearRequests,
+  requestsForRelation,
+} from "./requestRepo.js";

@@ -1,5 +1,7 @@
 /** In-memory CQRS stand-in. Latency so QueryGate’s spinny is visible once. */
 
+import { registerRequest } from "grumpy-react";
+
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const db = {
@@ -38,6 +40,28 @@ export function saveParty(model) {
   else db.parties.push(row);
   return row;
 }
+
+registerRequest({
+  name: "ListParties",
+  idKey: "abbreviation",
+  keyPaths: ["abbreviation", "name"],
+  extractRows: (body) => body?.parties || [],
+});
+registerRequest({
+  name: "ListPrecincts",
+  idKey: "id",
+  keyPaths: [
+    "id",
+    "Type",
+    {
+      key: "name",
+      path: "Name.Text.@0.Value",
+      title: "name",
+      fallback: (u) => u.name || u.Number || u.id,
+    },
+  ],
+  extractRows: (body) => body?.items || [],
+});
 
 export function savePrecinct(model) {
   const id = model.id || `p-${model.name}`.toLowerCase().replace(/\s+/g, "-");

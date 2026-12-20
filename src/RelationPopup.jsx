@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import QueryGate from "./QueryGate.jsx";
 import DataTable from "./DataTable.jsx";
+import { requestsForRelation } from "./requestRepo.js";
 import {
   defaultRowLabel,
   idsFromValue,
@@ -11,25 +12,49 @@ import {
 
 /**
  * Pick a catalog row (or several) and write the id onto a form field.
- * Overlay, not a native <select>. QueryGate wraps the control so this
- * field is a data dependency, not a layout-only widget.
+ * Overlay, not a native <select>. field.request (or requests) names a
+ * catalog GET registered ahead of time. QueryGate wraps the control so
+ * this field is a data dependency, not a layout-only widget.
  */
 export default function RelationPopup({
   actor,
   requests,
   rows = [],
   extractRows,
+  field,
+  keyPaths,
+  idKey,
   ...control
 }) {
-  if (!requests?.length) {
-    return <RelationPopupControl {...control} rows={rows} />;
+  const specs = requestsForRelation(field, requests);
+  if (!specs.length) {
+    return (
+      <RelationPopupControl
+        {...control}
+        field={field}
+        rows={rows}
+        keyPaths={keyPaths}
+        idKey={idKey}
+      />
+    );
   }
+  const gateRequests = specs.map((s) => ({
+    name: s.name,
+    params: s.params || {},
+  }));
+  const pull =
+    extractRows ||
+    ((data) =>
+      specs.flatMap((s) => (s.extractRows ? s.extractRows(data[s.name]) : [])));
   return (
-    <QueryGate actor={actor} requests={requests}>
+    <QueryGate actor={actor} requests={gateRequests}>
       {(q) => (
         <RelationPopupControl
           {...control}
-          rows={[...rows, ...(extractRows ? extractRows(q.data) : [])]}
+          field={field}
+          rows={[...rows, ...pull(q.data)]}
+          keyPaths={keyPaths || specs[0].keyPaths}
+          idKey={idKey || specs[0].idKey || "id"}
         />
       )}
     </QueryGate>

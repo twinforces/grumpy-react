@@ -25,7 +25,7 @@
   },
   "sideEffects": ["./src/QueryFetcher.js", "./src/useQuery.js"],
   "scripts": {
-    "test": "node --test src/keyPath.test.js src/uiTypes.test.js src/dataCache.test.js src/tableHelper.test.js src/generationGap.test.js src/relation.test.js",
+    "test": "node --test src/keyPath.test.js src/uiTypes.test.js src/dataCache.test.js src/tableHelper.test.js src/generationGap.test.js src/relation.test.js src/requestRepo.test.js",
     "demo": "npm run dev --prefix demo",
     "build": "npm run build --prefix demo",
     "pages": "PUBLIC_PATH=/grumpy-react/ npm run build --prefix demo"
