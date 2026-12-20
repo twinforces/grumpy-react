@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `src/requestRepo.js`; `requestsForRelation`; demo registers ListParties / ListPrecincts.
 
-**Hash:** pending
+**Hash:** `7d87a1db7d78c1149fba193fcc734817e48f38ee`
 
 ## 2026-12-19 — Duplicate page needs are zero cost
 
