@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## Webpack SRI demo on GitHub Pages (active)
+
+**What:** Webpack production demo with SRI, Pages mirror, GitHub release checksums.
+
+**Why:** Do not load unsigned JS. Pin bytes like SkyControl did.
+
+**How:** `webpack-subresource-integrity`; Pages `/grumpy-react/`; `SHA256SUMS` on the Release.
+
+**Hash:** pending
+
 ## Extract SkyControl React port (active)
 
 **What:** Publish the KVC / table / query-cache React port as its own MIT package with a demo.

@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/twinforces/grumpy-react.git"
   },
-  "homepage": "https://github.com/twinforces/grumpy-react",
+  "homepage": "https://twinforces.github.io/grumpy-react/",
   "bugs": {
     "url": "https://github.com/twinforces/grumpy-react/issues"
   },
@@ -27,7 +27,8 @@
   "scripts": {
     "test": "node --test src/keyPath.test.js src/uiTypes.test.js src/dataCache.test.js src/tableHelper.test.js src/generationGap.test.js",
     "demo": "npm run dev --prefix demo",
-    "demo:build": "npm run build --prefix demo"
+    "build": "npm run build --prefix demo",
+    "pages": "PUBLIC_PATH=/grumpy-react/ npm run build --prefix demo"
   },
   "peerDependencies": {
     "react": ">=18"

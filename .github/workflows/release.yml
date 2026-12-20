@@ -1,0 +1,39 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  github-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm test
+      - run: npm ci
+        working-directory: demo
+      - name: Webpack production with SRI
+        run: npm run build
+        working-directory: demo
+        env:
+          PUBLIC_PATH: /grumpy-react/
+      - name: Zip dist
+        run: |
+          cd demo/dist
+          zip -r ../../grumpy-react-pages.zip .
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "${GITHUB_REF_NAME}" \
+            --notes "Webpack Pages build with Subresource Integrity (sha384). Mirror: https://twinforces.github.io/grumpy-react/ SHA256SUMS and sri.json are in the zip." \
+            grumpy-react-pages.zip \
+            demo/dist/SHA256SUMS \
+            demo/dist/sri.json

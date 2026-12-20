@@ -17,15 +17,7 @@ Election-office existence checks stay on the server. This library is the dumb, u
 npm install github:twinforces/grumpy-react
 ```
 
-Peer: React 18+. Core entry (`grumpy-react`) is plain JS so Node tests can import types and `mergeModels`. Widgets are `grumpy-react/ui` (JSX; Vite compiles them):
-
-```js
-// vite.config.js
-export default defineConfig({
-  plugins: [react()],
-  optimizeDeps: { include: ["grumpy-react"] },
-});
-```
+Peer: React 18+. Core entry (`grumpy-react`) is plain JS so Node tests can import types and `mergeModels`. Widgets are `grumpy-react/ui` (JSX; the host compiler handles them). ZTE uses Vite; this repo’s public demo uses webpack so **Subresource Integrity** can pin SHA-384 of every script and stylesheet (SkyControl’s checksum-locked library load).
 
 Sibling checkout (how [ZTE](https://github.com/twinforces/zte) wires it today):
 
@@ -97,13 +89,16 @@ export function App() {
 
 `fetchQuery(name, params, actor)` is yours. HTTP, in-memory, anything that returns a promise. The cache keys on `actor|name|params`.
 
-## Demos
+## Demo (live)
+
+[twinforces.github.io/grumpy-react](https://twinforces.github.io/grumpy-react/) is the webpack production build. Script and CSS tags carry `integrity="sha384-…"`. GitHub Releases attach `SHA256SUMS` and `sri.json`.
 
 ```bash
 cd demo && npm install && npm run dev
+PUBLIC_PATH=/ npm run build   # local dist with SRI, publicPath /
 ```
 
-Two desks share `ListPrecincts`. Pencil copies a row onto the form. Save writes the in-memory store and invalidates the cache so both desks stay fresh.
+Two desks share `ListPrecincts`. Pencil copies a row onto the form. Save writes the in-memory store and invalidates the cache so both desks stay fresh. Details: [docs/sri.md](docs/sri.md).
 
 ## Docs
 
@@ -114,6 +109,7 @@ Two desks share `ListPrecincts`. Pencil copies a row onto the form. Save writes 
 | [docs/table.md](docs/table.md) | Key-path tables and the pencil |
 | [docs/query.md](docs/query.md) | TTL cache and QueryGate |
 | [docs/generation-gap.md](docs/generation-gap.md) | Generated wire types vs hand-written help |
+| [docs/sri.md](docs/sri.md) | Subresource Integrity (SHA checksums on scripts) |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Durable history |
 | [docs/RECENTGOALS.md](docs/RECENTGOALS.md) | Current scratchpad |
 

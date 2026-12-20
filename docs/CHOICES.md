@@ -10,6 +10,8 @@ What this package picked, why, and what it refused.
 | **QueryGate + TTL cache** | First widget to need precincts fetches (spinny). Catalog and Design share the cache. The UI stays fresh without repeating the query. | Refetch the same list in every popup; global Redux for three arrays |
 | **Inject `fetchQuery`** | The package is not your HTTP layer. CQRS, REST, or a demo Map all work. | Baking `/queries/` into the library |
 | **Generation gap** | Regen from OpenAPI/protobuf overwrites wire types. Labels, placeholders, subText, and info live in a subclass. | Hand-edit generated files; mix help into the generator |
-| **Source JSX, peer React** | Small enough to compile in the app (Vite). No extra bundler in the library. | A second CSS-in-JS runtime; election-specific models |
+| **Source JSX, peer React** | Hosts compile the widgets (Vite in ZTE, webpack for this demo). | A second CSS-in-JS runtime; election-specific models |
+| **Subresource Integrity (SRI)** | SkyControl pinned CDN/library bytes with SHA checksums. Webpack `webpack-subresource-integrity` writes `integrity="sha384-…"` so a swapped file on Pages does not run. | Unsigned unpkg/jsDelivr tags; “just trust GitHub Pages” |
+| **Webpack for the public demo** | Matches the SRI plugin SkyControl used. GitHub release ships SHA256SUMS. | Vite-only Pages output without integrity attributes |
 
 This is not an election product. ZTE clerk models stay in ZTE.

@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — Webpack SRI demo on GitHub Pages
+
+**What:** Production demo is a webpack build with Subresource Integrity (sha384). GitHub Actions deploys it to twinforces.github.io/grumpy-react and a tagged GitHub Release ships SHA256SUMS.
+
+**Why:** SkyControl loaded libraries against SHA checksums (SRI). Unsigned CDN script tags are how pages get replaced under you.
+
+**How:** `webpack-subresource-integrity`; `demo/webpack.config.js`; `.github/workflows/pages.yml` and `release.yml`.
+
+**Hash:** pending
+
 ## 2026-12-19 — Extract SkyControl React port
 
 **What:** First cut of grumpy-react: key paths, UIType, KvcField, TableHelper + pencil DataTable, TTL cache, QueryGate, generation-gap merge. Demo desks share a precinct list.
