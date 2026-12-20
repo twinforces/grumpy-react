@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** README, package description, docs, comments, QueryGate, tests.
 
-**Hash:** pending
+**Hash:** `fb2e719d4d27de6c4bd214aa331dc383e4a0b363`
 
 ## 2026-12-19 — Demo actually renders on Pages
 

@@ -8,7 +8,7 @@
 
 **How:** README, docs, comments, tests.
 
-**Hash:** pending
+**Hash:** `fb2e719d4d27de6c4bd214aa331dc383e4a0b363`
 
 ## Demo actually renders on Pages (active)
 
