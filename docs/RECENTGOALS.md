@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## Webpack resolves React from the demo (active)
+
+**What:** CI webpack finds React for `src/*.jsx`.
+
+**Why:** GitHub Actions `npm ci` in demo does not hoist React to the repo root.
+
+**How:** `resolve.modules` = demo/node_modules first.
+
+**Hash:** pending
+
 ## Webpack SRI demo on GitHub Pages (active)
 
 **What:** Webpack production demo with SRI, Pages mirror, GitHub release checksums.

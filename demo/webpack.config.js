@@ -58,6 +58,7 @@ export default (_env, argv) => {
     },
     resolve: {
       extensions: [".js", ".jsx"],
+      modules: [path.join(demoRoot, "node_modules"), "node_modules"],
       alias: {
         "grumpy-react/ui": path.join(pkgRoot, "src/ui.js"),
         "grumpy-react": path.join(pkgRoot, "src/index.js"),

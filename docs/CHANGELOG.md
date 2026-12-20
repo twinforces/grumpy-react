@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — Webpack resolves React from the demo
+
+**What:** Webpack `resolve.modules` starts at `demo/node_modules` so library JSX under `src/` finds React on CI.
+
+**Why:** Pages/release builds failed: `Can't resolve 'react'` from `/src` because npm ci installs React only in `demo/`.
+
+**How:** `demo/webpack.config.js` `resolve.modules`.
+
+**Hash:** pending
+
 ## 2026-12-19 — Webpack SRI demo on GitHub Pages
 
 **What:** Production demo is a webpack build with Subresource Integrity (sha384). GitHub Actions deploys it to twinforces.github.io/grumpy-react and a tagged GitHub Release ships SHA256SUMS.
