@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `src/useQuery.js` loop instead of `Promise.all`.
 
-**Hash:** pending
+**Hash:** `65816376c6b4711b4652042798a7ec1d9eea4121`
 
 ## 2026-12-19 — Relation popup writes catalog ids
 
