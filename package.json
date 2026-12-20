@@ -1,7 +1,7 @@
 {
   "name": "grumpy-react",
   "version": "0.1.0",
-  "description": "SkyControl-style React: key-path tables, typed form fields, TTL query cache",
+  "description": "Key-path tables, typed form fields, TTL query cache",
   "type": "module",
   "license": "MIT",
   "author": "Pierce / twinforces",

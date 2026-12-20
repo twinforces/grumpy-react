@@ -3,7 +3,7 @@ import { patchKeyPath, valueForKeyPath } from "./keyPath.js";
 import { typeFromField } from "./uiTypes.js";
 
 /** Bind a typed field to a model. HTML is always a string; the type converts.
- * Skyport FormRow: required star, info bubble, placeholder, subText, errors on blur.
+ * Required star, info bubble, placeholder, subText, errors on blur.
  */
 export default function KvcField({
   model,

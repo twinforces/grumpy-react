@@ -28,7 +28,7 @@ describe("uiTypes", () => {
     assert.equal(t.errorMessage("required"), "This field is required");
   });
 
-  it("exposes Skyport help getters from the field", () => {
+  it("exposes help getters from the field", () => {
     const t = new TypeString({
       required: true,
       placeholder: "DEM",

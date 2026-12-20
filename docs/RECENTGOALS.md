@@ -1,5 +1,15 @@
 # RECENTGOALS
 
+## Drop product-origin names from the public kit (active)
+
+**What:** Public grumpy-react copy has no SkyControl or Skyport names.
+
+**Why:** The kit is the product.
+
+**How:** README, docs, comments, tests.
+
+**Hash:** pending
+
 ## Demo actually renders on Pages (active)
 
 **What:** Fix blank GitHub Pages demo (empty `#root` after a render throw).
@@ -24,13 +34,13 @@
 
 **What:** Webpack production demo with SRI, Pages mirror, GitHub release checksums.
 
-**Why:** Do not load unsigned JS. Pin bytes like SkyControl did.
+**Why:** Do not load unsigned JS. Pin bytes with SRI.
 
 **How:** `webpack-subresource-integrity`; Pages `/grumpy-react/`; `SHA256SUMS` on the Release.
 
 **Hash:** `77394d062841c456dd939d90b9a413dfc23e0f02`
 
-## Extract SkyControl React port (active)
+## Extract form/table/cache React kit (active)
 
 **What:** Publish the KVC / table / query-cache React port as its own MIT package with a demo.
 

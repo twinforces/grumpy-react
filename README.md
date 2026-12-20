@@ -1,13 +1,11 @@
 # grumpy-react
 
-SkyControl’s useful React bits, without the Coffee tree.
-
 HTML form values are always strings. Lists get asked for over and over. Tables get a column list and then a pile of `onChange` handlers. This package is the opposite of that:
 
 - **Key-value coding** late-binds fields to objects (`name`, `Name.Text.@0.Value`).
 - **UIType** formats, validates, and sorts because the DOM is a string.
 - **TableHelper** — give it a list of key paths and you have a typed table. Add a pencil column and you have a working-copy CRUD form (not a SQL update, not a hard-delete).
-- **QueryGate** (SkyControl `dataFetcherReactWrapper`) — wrap the widgets that need a list. First mount fetches (spinny). Later mounts reuse a TTL cache, so you do not ask “give me the precincts” from every screen.
+- **QueryGate** — wrap the widgets that need a list. First mount fetches (spinny). Later mounts reuse a TTL cache, so you do not ask “give me the precincts” from every screen.
 
 Election-office existence checks stay on the server. This library is the dumb, useful form and list layer.
 
@@ -17,7 +15,7 @@ Election-office existence checks stay on the server. This library is the dumb, u
 npm install github:twinforces/grumpy-react
 ```
 
-Peer: React 18+. Core entry (`grumpy-react`) is plain JS so Node tests can import types and `mergeModels`. Widgets are `grumpy-react/ui` (JSX; the host compiler handles them). ZTE uses Vite; this repo’s public demo uses webpack so **Subresource Integrity** can pin SHA-384 of every script and stylesheet (SkyControl’s checksum-locked library load).
+Peer: React 18+. Core entry (`grumpy-react`) is plain JS so Node tests can import types and `mergeModels`. Widgets are `grumpy-react/ui` (JSX; the host compiler handles them). ZTE uses Vite; this repo’s public demo uses webpack so **Subresource Integrity** can pin SHA-384 of every script and stylesheet.
 
 Sibling checkout (how [ZTE](https://github.com/twinforces/zte) wires it today):
 
@@ -121,4 +119,4 @@ npm test
 
 ## License
 
-MIT. Ported ideas from SkyControl (Coffee) into React; this tree is new code.
+MIT.

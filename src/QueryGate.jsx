@@ -1,7 +1,7 @@
 import { useQueries } from "./useQuery.js";
 
 /**
- * DataFetcherReactWrapper: wrap the widgets that need lists.
+ * Wrap the widgets that need lists.
  * First mount fetches (spinny); later mounts reuse the TTL cache.
  */
 export default function QueryGate({

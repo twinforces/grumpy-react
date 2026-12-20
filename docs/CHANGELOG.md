@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-19 — Drop product-origin names from the public kit
+
+**What:** Remove SkyControl and Skyport names from the public package.
+
+**Why:** The published kit is grumpy-react. Origin names do not belong on GitHub or Pages.
+
+**How:** README, package description, docs, comments, QueryGate, tests.
+
+**Hash:** pending
+
 ## 2026-12-19 — Demo actually renders on Pages
 
 **What:** Pin one React copy, stop webpack from concatenating QueryFetcherContext into a second Provider, show render errors instead of an empty `#root`.
@@ -26,13 +36,13 @@ Long-term history. What / Why / How + git hash.
 
 **What:** Production demo is a webpack build with Subresource Integrity (sha384). GitHub Actions deploys it to twinforces.github.io/grumpy-react and a tagged GitHub Release ships SHA256SUMS.
 
-**Why:** SkyControl loaded libraries against SHA checksums (SRI). Unsigned CDN script tags are how pages get replaced under you.
+**Why:** Load libraries against SHA checksums (SRI). Unsigned CDN script tags are how pages get replaced under you.
 
 **How:** `webpack-subresource-integrity`; `demo/webpack.config.js`; `.github/workflows/pages.yml` and `release.yml`.
 
 **Hash:** `77394d062841c456dd939d90b9a413dfc23e0f02`
 
-## 2026-12-19 — Extract SkyControl React port
+## 2026-12-19 — Extract form/table/cache React kit
 
 **What:** First cut of grumpy-react: key paths, UIType, KvcField, TableHelper + pencil DataTable, TTL cache, QueryGate, generation-gap merge. Demo desks share a precinct list.
 

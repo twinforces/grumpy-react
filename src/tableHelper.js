@@ -1,5 +1,5 @@
 /**
- * SkyControl TableHelper: a list of key paths is a typed table.
+ * A list of key paths is a typed table.
  * Pencil copies those paths onto a form model (working copy, not a SQL update).
  */
 import { setValueForKeyPath, valueForKeyPath } from "./keyPath.js";
