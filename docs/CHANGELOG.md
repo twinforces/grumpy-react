@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `RelationPopup` wraps with `QueryGate`; `useQuery.js`; Layout demo; docs.
 
-**Hash:** pending
+**Hash:** `b9706cd829abe3c5bd695e3852110898ffcfb40f`
 
 ## 2026-12-19 — Cache load is the request manager
 
